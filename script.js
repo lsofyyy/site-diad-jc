@@ -44,7 +44,7 @@ const REGRAS = {
   py: [
     ["#[^\\n]*", "comment"],
     ["\"[^\"\\n]*\"|'[^'\\n]*'", "string"],
-    ["\\b(?:for|in|range|def|if|else|return|import|True|False)\\b", "keyword"],
+    ["\\b(?:for|in|range|def|if|elif|else|while|return|import|and|or|not|True|False|None)\\b", "keyword"],
     ["\\b\\d+\\b", "number"],
     ["\\b[A-Za-z_]\\w*(?=\\()", "func"],
   ],
@@ -128,7 +128,7 @@ $$(".contador strong").forEach((el) => obsContador.observe(el));
 /* ---------- 6. DIGITAÇÃO NO HERO ---------- */
 (function digitacao() {
   const alvo = $("#digitando");
-  const palavras = ["sites", "aplicativos", "jogos", "o seu futuro"];
+  const palavras = ["programas em Python", "projetos em equipe", "bancos de dados", "o seu futuro"];
   if (reduzir) return; // sem movimento: deixa a primeira palavra parada
   let p = 0, c = 0, apagando = false;
   function ciclo() {
@@ -184,51 +184,164 @@ $$(".flip").forEach((card) => {
   });
 });
 
-/* ---------- 9. LABORATÓRIO AO VIVO ---------- */
+/* ---------- 9. LABORATÓRIO AO VIVO: um mini-Python ----------
+   O navegador não roda Python, então o site TRADUZ o básico do Python para JavaScript
+   (traduzirPython) e executa o resultado dentro de um iframe isolado.
+   Depois mostra a saída (print) e a "memória" (as variáveis guardadas). */
+
+// Mostra um valor do jeito do Python (True, None, texto entre aspas dentro de listas...).
+// Esta função também é copiada para dentro do iframe.
+function fmtPy(v, dentro) {
+  if (v === true) return "True";
+  if (v === false) return "False";
+  if (v === null || v === undefined) return "None";
+  if (typeof v === "string") return dentro ? "'" + v + "'" : v;
+  if (Array.isArray(v)) return "[" + v.map((x) => fmtPy(x, true)).join(", ") + "]";
+  return String(v);
+}
+
+// Traduz Python básico para JavaScript. Devolve o código JS e os nomes das variáveis criadas.
+function traduzirPython(codigo) {
+  const nomes = [], blocos = [], js = [];
+  const guardar = (n) => { if (!blocos.some((b) => b.tipo === "def") && !nomes.includes(n)) nomes.push(n); };
+  // troca palavras do Python por JavaScript (só fora de textos)
+  const expr = (t) => t
+    .replace(/\bTrue\b/g, "true").replace(/\bFalse\b/g, "false").replace(/\bNone\b/g, "null")
+    .replace(/\band\b/g, "&&").replace(/\bor\b/g, "||").replace(/\bnot\b/g, "!")
+    .replace(/([\w.]+)\s*\/\/\s*([\w.]+)/g, "Math.floor($1 / $2)");
+  // separa os textos entre aspas do resto da linha; f"..." vira template string; # começa um comentário
+  function converter(linha) {
+    const re = /(f?)("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g;
+    let saida = "", fim = 0, m;
+    const codigoPuro = (t) => { const i = t.indexOf("#"); return i < 0 ? [expr(t), false] : [expr(t.slice(0, i)), true]; };
+    while ((m = re.exec(linha))) {
+      const [parte, cortou] = codigoPuro(linha.slice(fim, m.index));
+      saida += parte;
+      if (cortou) return saida;
+      if (m[1]) saida += "`" + m[2].slice(1, -1).replace(/`/g, "\\`").replace(/\{([^{}]+)\}/g, (_, e) => "${fmtPy(" + expr(e) + ")}") + "`";
+      else saida += m[2];
+      fim = re.lastIndex;
+    }
+    return saida + codigoPuro(linha.slice(fim))[0];
+  }
+  codigo.replace(/\t/g, "    ").split("\n").forEach((bruta) => {
+    const t = converter(bruta).trim();
+    if (!t) return; // linha vazia ou só comentário
+    const nivel = bruta.match(/^ */)[0].length;
+    while (blocos.length && nivel <= blocos[blocos.length - 1].nivel) { blocos.pop(); js.push("  ".repeat(blocos.length) + "}"); }
+    const recuo = "  ".repeat(blocos.length);
+    let m;
+    if ((m = t.match(/^(if|elif|while)\s+(.*):$/))) {
+      js.push(recuo + (m[1] === "elif" ? "else if" : m[1]) + " (" + m[2] + ") {"); blocos.push({ nivel, tipo: m[1] });
+    } else if (/^else\s*:$/.test(t)) {
+      js.push(recuo + "else {"); blocos.push({ nivel, tipo: "else" });
+    } else if ((m = t.match(/^for\s+(\w+)\s+in\s+range\((.*)\)\s*:$/))) {
+      const a = m[2].split(",").map((x) => x.trim());
+      const [ini, fimR, passo] = a.length === 1 ? ["0", a[0], "1"] : [a[0], a[1], a[2] || "1"];
+      guardar(m[1]);
+      // contador escondido: no Python a variável do for guarda o último valor (2 em range(3)), como aqui
+      js.push(recuo + `for (var __c_${m[1]} = ${ini}; __c_${m[1]} < ${fimR}; __c_${m[1]} += ${passo}) {`);
+      js.push(recuo + `  var ${m[1]} = __c_${m[1]};`); blocos.push({ nivel, tipo: "for" });
+    } else if ((m = t.match(/^for\s+(\w+)\s+in\s+(.*):$/))) {
+      guardar(m[1]);
+      js.push(recuo + `for (var ${m[1]} of ${m[2]}) {`); blocos.push({ nivel, tipo: "for" });
+    } else if ((m = t.match(/^def\s+(\w+)\((.*)\)\s*:$/))) {
+      js.push(recuo + `function ${m[1]}(${m[2]}) {`); blocos.push({ nivel, tipo: "def" });
+    } else if ((m = t.match(/^([A-Za-z_]\w*)\s*(\+=|-=|\*=|\/=|=)(?!=)\s*(.+)$/))) {
+      // variável: "=" cria (var) e as demais contas só atualizam
+      if (m[2] === "=") guardar(m[1]);
+      js.push(recuo + (m[2] === "=" ? "var " : "") + `${m[1]} ${m[2]} ${m[3]};`);
+    } else if (/^(pass)$/.test(t)) js.push(recuo + ";");
+    else js.push(recuo + t + ";");
+  });
+  while (blocos.length) { blocos.pop(); js.push("  ".repeat(blocos.length) + "}"); }
+  return { js: js.join("\n"), nomes };
+}
+
+// monta a página que roda dentro do iframe isolado (sandbox): sem acesso ao resto do site
+function paginaPython(codigo) {
+  const { js, nomes } = traduzirPython(codigo);
+  let programa = "try {\n" + js + "\n} catch (e) { __erro(e); }\n__mem([" + nomes.map((n) => `["${n}", function () { return ${n}; }]`).join(",") + "]);";
+  try { new Function(js); } // só confere a sintaxe (não executa)
+  catch (e) { programa = '__erroTxt("Erro de sintaxe: confira parênteses, aspas e os dois pontos (:).");'; }
+  const prelude = `
+var __o = document.getElementById("o");
+function print() { var p = []; for (var i = 0; i < arguments.length; i++) p.push(fmtPy(arguments[i])); __o.textContent += p.join(" ") + "\\n"; }
+function type(v) { return "<class '" + (v === null ? "NoneType" : typeof v === "boolean" ? "bool" : typeof v === "string" ? "str" : Array.isArray(v) ? "list" : Number.isInteger(v) ? "int" : "float") + "'>"; }
+function len(v) { return v.length; }
+function str(v) { return fmtPy(v); }
+function int(v) { return Math.trunc(Number(v)); }
+function float(v) { return Number(v); }
+function input() { throw new Error("input() ainda não funciona no laboratório"); }
+function __erroTxt(t) { var s = document.createElement("span"); s.className = "e"; s.textContent = t; __o.appendChild(s); }
+function __erro(e) { var m = String(e.message).match(/(\\w+) is not defined/); __erroTxt(m ? "NameError: o nome '" + m[1] + "' não foi definido" : "Erro: " + e.message); }
+function __cel(tag, txt) { var e = document.createElement(tag); e.textContent = txt; return e; }
+function __mem(lista) {
+  var m = document.getElementById("m"), tb = document.createElement("table"), n = 0;
+  var cab = document.createElement("tr"); ["nome", "valor", "tipo"].forEach(function (x) { cab.appendChild(__cel("th", x)); }); tb.appendChild(cab);
+  lista.forEach(function (it) {
+    var v; try { v = it[1](); } catch (e) { return; }
+    if (v === undefined) return;
+    var tr = document.createElement("tr"); n++;
+    tr.appendChild(__cel("td", it[0])); tr.appendChild(__cel("td", fmtPy(v, true))); tr.appendChild(__cel("td", type(v).slice(8, -2)));
+    tb.appendChild(tr);
+  });
+  m.appendChild(n ? tb : __cel("p", "(nenhuma variável guardada ainda)"));
+}`;
+  const estilo = "body{margin:0;padding:14px;font-family:ui-monospace,Consolas,monospace;font-size:14px;background:#120820;color:#efe9ff}" +
+    ".t{font:700 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#d8a8ff;margin:0 0 6px}" +
+    "pre{margin:0 0 16px;min-height:60px;white-space:pre-wrap;background:#1d0f33;border-radius:10px;padding:10px}" +
+    "table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid #3a2358}th{color:#d8a8ff;font-weight:700}td:nth-child(2){color:#fde68a}" +
+    ".e{color:#ffb4cf}p{margin:0}";
+  return "<!doctype html><meta charset='utf-8'><style>" + estilo + "</style>" +
+    "<p class='t'>Saída (print)</p><pre id='o'></pre><p class='t'>Memória: variáveis guardadas</p><div id='m'></div>" +
+    "<script>" + fmtPy.toString() + prelude + "\n" + programa.replace(/<\//g, "<\\/") + "<\/script>";
+}
+
 const EXEMPLOS = {
-  botao: {
-    html: '<button id="b">Clique em mim</button>',
-    css: "button {\n  font-size: 1.4rem;\n  padding: .8rem 1.6rem;\n  border: 0;\n  border-radius: 12px;\n  background: #a21cf0;\n  color: white;\n  cursor: pointer;\n}",
-    js: "const b = document.getElementById('b');\nconst cores = ['#a21cf0', '#1f6fb8', '#be185d', '#fbbf24'];\nlet i = 0;\nb.addEventListener('click', () => {\n  i = (i + 1) % cores.length;\n  b.style.background = cores[i];\n});",
-  },
-  contador: {
-    html: '<h1 id="n">0</h1>\n<button id="mais">+1</button>',
-    css: "h1 { font-size: 4rem; margin: 0; color: #7a0fb8; }\nbutton { font-size: 1.2rem; padding: .6rem 1.4rem; border-radius: 10px; border: 0; background: #a21cf0; color: #fff; cursor: pointer; }",
-    js: "let total = 0;\ndocument.getElementById('mais').onclick = () => {\n  total++;\n  document.getElementById('n').textContent = total;\n};",
-  },
-  cartao: {
-    html: '<div class="cartao">Olá, 9º ano! 👋</div>',
-    css: ".cartao {\n  padding: 2rem 3rem;\n  border-radius: 20px;\n  background: linear-gradient(135deg, #7a0fb8, #1f6fb8);\n  color: white;\n  font-size: 1.5rem;\n  animation: balancar 2s ease-in-out infinite;\n}\n@keyframes balancar {\n  0%, 100% { transform: rotate(-4deg); }\n  50% { transform: rotate(4deg) scale(1.08); }\n}",
-    js: "// Este exemplo não precisa de JavaScript.\n// Tente mudar a duração (2s) no CSS!",
-  },
+  variavel: '# Guardando valores em variáveis\nnome = "Ana"\nidade = 15\n\n# Mostrando o que foi guardado\nprint("Olá,", nome)\nprint(nome, "tem", idade, "anos")\n\n# Mudando o valor guardado\nidade = idade + 1\nprint(f"{nome} vai fazer {idade} anos")',
+  tipos: 'idade = 15        # int: número inteiro\naltura = 1.62     # float: número com vírgula\nnome = "Ana"      # str: texto\nestuda = True     # bool: verdadeiro ou falso\n\nprint(type(idade))\nprint(type(altura))\nprint(type(nome))\nprint(type(estuda))',
+  condicional: 'nota = 7\n\nif nota >= 8:\n    print("Excelente!")\nelif nota >= 6:\n    print("Aprovado!")\nelse:\n    print("Vamos para a recuperação")',
+  repeticao: 'total = 0\n\nfor i in range(1, 6):\n    total = total + i\n    print("Somando", i, "=>", total)\n\nprint("Total final:", total)',
 };
-const lab = { html: $("#lab-html"), css: $("#lab-css"), js: $("#lab-js"), iframe: $("#lab-iframe") };
-let exemploAtual = "botao", tLab;
-function renderLab() {
-  // junta HTML + CSS + JS em um documento e entrega ao iframe
-  lab.iframe.srcdoc = "<!doctype html><meta charset='utf-8'><style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;margin:0;text-align:center}</style>" +
-    "<style>" + lab.css.value + "</style>" + lab.html.value + "<script>" + lab.js.value + "<\/script>";
-}
-function carregarExemplo(nome) {
-  exemploAtual = nome;
-  const ex = EXEMPLOS[nome];
-  lab.html.value = ex.html; lab.css.value = ex.css; lab.js.value = ex.js;
-  renderLab();
-}
-["html", "css", "js"].forEach((k) => lab[k].addEventListener("input", () => {
-  clearTimeout(tLab); tLab = setTimeout(renderLab, 250); // espera 0,25s depois de digitar
-}));
+const labPy = $("#lab-py"), labIframe = $("#lab-iframe");
+let exemploAtual = "variavel", tLab;
+function executarLab() { labIframe.srcdoc = paginaPython(labPy.value); }
+function carregarExemplo(nome) { exemploAtual = nome; labPy.value = EXEMPLOS[nome]; executarLab(); }
+labPy.addEventListener("input", () => { clearTimeout(tLab); tLab = setTimeout(executarLab, 350); }); // roda 0,35s depois de digitar
 $$("[data-exemplo]").forEach((b) => b.addEventListener("click", () => carregarExemplo(b.dataset.exemplo)));
 $("#lab-restaurar").addEventListener("click", () => carregarExemplo(exemploAtual));
-carregarExemplo("botao");
+$("#lab-executar").addEventListener("click", executarLab);
+carregarExemplo("variavel");
+
+// aba "Como foi feito" → JS: mostra a tradução de UMA linha de Python (a mesma função do laboratório)
+(function demoTraducao() {
+  const entrada = $("#demo-py"), saida = $("#demo-js"), mem = $("#demo-mem");
+  function atualizar() {
+    const { js, nomes } = traduzirPython(entrada.value);
+    saida.innerHTML = realcar(js || "// escreva uma linha de Python", "js");
+    // mostra o valor guardado só quando a linha é "nome = valor simples" (não executa o que você digita)
+    const m = entrada.value.match(/^\s*([A-Za-z_]\w*)\s*=\s*([^=#].*?)\s*(?:#.*)?$/);
+    let valor;
+    if (m) {
+      const v = m[2];
+      if (/^-?\d+(\.\d+)?$/.test(v)) valor = Number(v);
+      else if (/^("[^"]*"|'[^']*')$/.test(v)) valor = v.slice(1, -1);
+      else if (v === "True") valor = true; else if (v === "False") valor = false; else if (v === "None") valor = null;
+    }
+    mem.textContent = nomes.length && valor !== undefined ? nomes[0] + " = " + fmtPy(valor, true) : "(use nome = valor, como idade = 15)";
+  }
+  entrada.addEventListener("input", atualizar);
+  atualizar();
+})();
 
 /* ---------- 10. QUIZ ---------- */
 const PERGUNTAS = [
-  { p: "Qual linguagem monta o “esqueleto” de uma página web?", o: ["HTML", "CSS", "SQL", "Git"], c: 0, d: "HTML define títulos, textos e botões." },
-  { p: "Para que serve o CSS?", o: ["Guardar dados", "Deixar a página bonita", "Enviar e-mails", "Consertar o computador"], c: 1, d: "CSS cuida de cores, tamanhos e animações." },
-  { p: "Em let idade = 14; o que é “idade”?", o: ["Uma variável", "Um erro", "Uma imagem", "Um site"], c: 0, d: "Variável é uma caixinha com nome que guarda um valor." },
-  { p: "O que faz um banco de dados?", o: ["Desenhar logos", "Deixar a página colorida", "Guardar e organizar informações", "Consertar o computador"], c: 2, d: "Banco de dados guarda contas, fotos e pontuações sem perder nada." },
-  { p: "Para que serve o Git?", o: ["Fazer desenhos", "Guardar o histórico do código", "Aumentar a internet", "Abrir sites"], c: 1, d: "Git é uma máquina do tempo para o código." },
+  { p: "O que são métodos ágeis?", o: ["Um jeito de desenvolver em pequenas entregas, com a equipe colaborando", "Um tipo de computador muito rápido", "Uma linguagem de programação", "Um programa para desenhar telas"], c: 0, d: "Ágil é trabalhar em ciclos curtos, entregando aos poucos e ajustando o caminho." },
+  { p: "No Scrum, o que é uma Sprint?", o: ["Uma reunião de duas horas", "Um período curto de trabalho em que a equipe entrega uma parte do projeto", "Um erro no código", "O chefe da equipe"], c: 1, d: "Sprint é um ciclo curto (em geral de 1 a 4 semanas) com uma meta a cumprir." },
+  { p: "Para que serve a Daily Scrum?", o: ["Entregar o projeto final ao cliente", "Escolher as cores do site", "Uma reunião rápida, todo dia, para a equipe se alinhar", "Substituir as aulas"], c: 2, d: "São cerca de 15 minutos: o que fiz, o que vou fazer e o que está me atrapalhando." },
+  { p: "O que é o Product Backlog?", o: ["Uma sala de reuniões", "O resultado final da Sprint", "O lugar onde o código fica guardado", "A lista priorizada de tudo que precisa ser feito no produto"], c: 3, d: "O Backlog é a lista do que o produto precisa, na ordem de prioridade." },
+  { p: "No Scrum, quem decide o que vem primeiro no Backlog?", o: ["O Scrum Master, sozinho", "O Product Owner", "Quem chegar primeiro", "O sistema operacional"], c: 1, d: "O Product Owner cuida do Backlog. O Scrum Master ajuda o time a seguir o Scrum." },
 ];
 const caixaQuiz = $("#quiz-caixa");
 let qi = 0, pontos = 0;
@@ -260,7 +373,7 @@ function responder(i) {
   prox.focus();
 }
 function fimQuiz() {
-  const msg = pontos === PERGUNTAS.length ? "Você já pensa como programador! 🏆" : pontos >= 3 ? "Muito bem! Falta pouco para virar craque. 💪" : "Sem problema: no curso você aprende tudo isso. 🌱";
+  const msg = pontos === PERGUNTAS.length ? "Você já manja de métodos ágeis! 🏆" : pontos >= 3 ? "Muito bem! Falta pouco para virar craque do Scrum. 💪" : "Sem problema: no curso você aprende tudo isso. 🌱";
   caixaQuiz.innerHTML = `<div class="quiz-fim"><div class="nota">${pontos}/${PERGUNTAS.length}</div><h3>${msg}</h3><button class="btn" id="quiz-again">↺ Jogar de novo</button></div>`;
   $("#quiz-again").addEventListener("click", () => { qi = 0; pontos = 0; mostrarPergunta(); });
 }

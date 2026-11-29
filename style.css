@@ -296,7 +296,11 @@ code, pre { font-family: var(--fonte-mono); }
 /* ---------- 10. LABORATÓRIO AO VIVO ---------- */
 .lab-barra { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; align-items: center; }
 .lab-barra .rotulo { font-weight: 700; color: var(--texto-suave); }
-.lab { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.lab { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: stretch; }
+.lab-editor { display: grid; }
+#lab-py { height: 330px; font-size: .95rem; }
+.lab-acoes { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: .8rem; }
+.lab-dica { font-size: .88rem; color: var(--texto-suave); flex: 1; min-width: 200px; }
 .lab-editores { display: grid; gap: .8rem; }
 .lab-editor label { display: block; font-weight: 700; font-size: .85rem; margin-bottom: .25rem; color: var(--roxo-800); }
 .lab textarea {
@@ -373,6 +377,15 @@ code, pre { font-family: var(--fonte-mono); }
   background: #120820; color: #efe9ff; border-radius: 16px; padding: 1rem; overflow: auto;
   font-size: .85rem; line-height: 1.55; max-height: 320px; margin: 0 0 1rem;
 }
+.painel h4 { font-size: 1.2rem; margin: 1.4rem 0 .6rem; color: var(--roxo-800); }
+.demo-traducao { background: var(--roxo-100); border-radius: 16px; padding: 1rem 1.2rem; }
+.demo-traducao label { font-weight: 700; font-size: .85rem; color: var(--roxo-800); }
+.demo-traducao input { width: 100%; font-family: var(--fonte-mono); font-size: 1rem; padding: .6rem .8rem; border-radius: 12px; border: 2px solid var(--roxo-300); background: var(--branco); color: var(--texto); }
+.demo-traducao input:focus { border-color: var(--roxo-600); outline: none; box-shadow: 0 0 0 4px rgba(162, 28, 240, .25); }
+.seta-traducao { margin: .6rem 0 .3rem; font-weight: 700; color: var(--roxo-800); }
+.demo-traducao pre { margin: 0 0 .6rem; min-height: 3rem; }
+.demo-mem { margin: 0; font-weight: 600; }
+.demo-mem output { font-family: var(--fonte-mono); color: var(--roxo-800); }
 .demo-linha { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
 
 /* demo de @keyframes (o mesmo código aparece no painel CSS) */

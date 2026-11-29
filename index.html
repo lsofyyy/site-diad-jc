@@ -7,8 +7,8 @@
   <meta name="description" content="Conheça o curso de Desenvolvimento de Sistemas do CETI Gov. João Clímaco D'Almeida: lógica, programação, banco de dados e muito mais.">
   <meta name="theme-color" content="#1a0630">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=20261125b">
-  <script src="script.js?v=20261125b" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261129a">
+  <script src="script.js?v=20261129a" defer></script>
 </head>
 <body>
 
@@ -54,46 +54,46 @@
     <section id="curso" class="secao" data-secao aria-labelledby="t-curso">
       <div class="container">
         <h2 id="t-curso" class="reveal" style="--i:1">O que o curso oferece</h2>
-        <p class="lead reveal" style="--i:2">Sete coisas que você vai viver aqui, explicadas sem complicação.</p>
+        <p class="lead reveal" style="--i:2">Sete tópicos do que aprendemos: Python, métodos ágeis e banco de dados.</p>
         <!-- carrossel em formato de rosquinha: os 7 cartões ficam num anel 3D que gira devagar.
              A posição de cada cartão vem de --i (0 a 6) no CSS. O JS gira o anel sozinho e deixa arrastar com o mouse ou o dedo. -->
         <div class="anel-cena reveal" tabindex="0" role="group" aria-label="Carrossel: arraste para o lado ou use as setas do teclado">
         <div class="anel">
           <!-- cada cartão é um <article>; o JS usa o primeiro como exemplo na aba HTML -->
           <article class="cartao" style="--i:0">
-            <span class="emoji" aria-hidden="true">🧠</span>
-            <h3>Pensamento computacional</h3>
-            <p>Aprenda a quebrar um problema grande em passos pequenos.</p>
+            <span class="emoji" aria-hidden="true">🐍</span>
+            <h3>Python: variáveis e tipos</h3>
+            <p>Guardar valores com nomes e conhecer int, float, str e bool.</p>
           </article>
           <article class="cartao" style="--i:1">
-            <span class="emoji" aria-hidden="true">⌨️</span>
-            <h3>Lógica e programação</h3>
-            <p>Pense passo a passo, como quem ensina um robô a resolver problemas.</p>
+            <span class="emoji" aria-hidden="true">🔀</span>
+            <h3>Python: condicionais</h3>
+            <p>Usar if, elif e else para o programa tomar decisões.</p>
           </article>
           <article class="cartao" style="--i:2">
-            <span class="emoji" aria-hidden="true">🖥️</span>
-            <h3>Computadores e infraestrutura</h3>
-            <p>Descubra como o computador e a internet funcionam por dentro.</p>
+            <span class="emoji" aria-hidden="true">⌨️</span>
+            <h3>Python: o básico</h3>
+            <p>Mostrar com print, ler com input e fazer contas.</p>
           </article>
           <article class="cartao" style="--i:3">
-            <span class="emoji" aria-hidden="true">🗄️</span>
-            <h3>Banco de dados</h3>
-            <p>Veja como apps guardam fotos, contas e pontuações sem perder nada.</p>
+            <span class="emoji" aria-hidden="true">🔁</span>
+            <h3>Métodos ágeis: Scrum</h3>
+            <p>Sprints, backlog e papéis: Product Owner, Scrum Master e time.</p>
           </article>
           <article class="cartao" style="--i:4">
-            <span class="emoji" aria-hidden="true">🔁</span>
-            <h3>Métodos ágeis</h3>
-            <p>Trabalhe em equipe, entregando o projeto em pequenos passos.</p>
+            <span class="emoji" aria-hidden="true">☀️</span>
+            <h3>Daily Scrum e cerimônias</h3>
+            <p>Reunião diária, planejamento, revisão e retrospectiva.</p>
           </article>
           <article class="cartao" style="--i:5">
-            <span class="emoji" aria-hidden="true">🧭</span>
-            <h3>Mentorias</h3>
-            <p>Acompanhamento para você crescer ao longo do curso.</p>
+            <span class="emoji" aria-hidden="true">🗄️</span>
+            <h3>Banco de dados: tipos</h3>
+            <p>Texto, número e data: o tipo certo para cada informação.</p>
           </article>
           <article class="cartao" style="--i:6">
-            <span class="emoji" aria-hidden="true">🌐</span>
-            <h3>Sites</h3>
-            <p>Crie páginas que qualquer pessoa abre no celular ou no computador.</p>
+            <span class="emoji" aria-hidden="true">📋</span>
+            <h3>Tabelas e consultas</h3>
+            <p>Criar tabelas com CREATE TABLE e mostrar dados com SELECT.</p>
           </article>
         </div>
         </div>
@@ -135,8 +135,8 @@
           <!-- contadores animados: o número final fica em data-alvo -->
           <div class="contadores">
             <div class="contador reveal"><strong data-alvo="6">0</strong><span>matérias no 1º ano</span></div>
-            <div class="contador reveal" style="--i:1"><strong data-alvo="7">0</strong><span>áreas de aprendizado</span></div>
-            <div class="contador reveal" style="--i:2"><strong data-alvo="6">0</strong><span>linguagens para conhecer</span></div>
+            <div class="contador reveal" style="--i:1"><strong data-alvo="7">0</strong><span>tópicos explicados aqui</span></div>
+            <div class="contador reveal" style="--i:2"><strong data-alvo="3">0</strong><span>temas práticos: Python, ágeis e dados</span></div>
           </div>
         </div>
         <p class="nota-grade reveal">Clique em um card para ver tudo sobre a matéria. As matérias dos outros anos podem ser consultadas na secretaria da escola.</p>
@@ -152,104 +152,105 @@
       </div>
     </section>
 
-    <!-- ===== 3. LINGUAGENS (cartões que viram) ===== -->
+    <!-- ===== 3. LINGUAGEM: PYTHON (o básico visto no curso) ===== -->
     <section id="linguagens" class="secao alt" data-secao aria-labelledby="t-ling">
       <div class="container">
-        <h2 id="t-ling" class="reveal" style="--i:1">Linguagens</h2>
-        <p class="lead reveal" style="--i:2">Toque em um cartão para ver para que serve e um mini exemplo.</p>
+        <h2 id="t-ling" class="reveal" style="--i:1">Linguagem: Python</h2>
+        <p class="lead reveal" style="--i:2">No curso começamos pelo básico do Python. Toque em um cartão para ver para que serve e um mini exemplo.</p>
         <div class="grade-lang">
 
-          <div class="flip reveal" style="--i:0" role="button" tabindex="0" aria-pressed="false" aria-label="HTML. Ative para ver para que serve">
+          <div class="flip reveal" style="--i:0" role="button" tabindex="0" aria-pressed="false" aria-label="Variáveis. Ative para ver para que serve">
             <div class="flip-inner">
               <div class="flip-frente">
-                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#be185d"/><path d="M24 22 12 32l12 10M40 22l12 10-12 10M36 18 28 46" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <h3>HTML</h3><p>O esqueleto</p><span class="dica-toque">toque para virar</span>
+                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#7a0fb8"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="ui-monospace,Consolas,monospace">x =</text></svg>
+                <h3>Variáveis</h3><p>A caixinha com nome</p><span class="dica-toque">toque para virar</span>
               </div>
               <div class="flip-verso">
                 <h3>Para que serve</h3>
-                <p>Define a estrutura da página: títulos, textos, imagens e botões.</p>
-<pre><code data-lang="html">&lt;h1&gt;Olá!&lt;/h1&gt;
-&lt;button&gt;Clique&lt;/button&gt;</code></pre>
+                <p>Guarda um valor com um nome para usar depois.</p>
+<pre><code data-lang="py">nome = "Ana"
+idade = 15
+print(nome, idade)</code></pre>
               </div>
             </div>
           </div>
 
-          <div class="flip reveal" style="--i:1" role="button" tabindex="0" aria-pressed="false" aria-label="CSS. Ative para ver para que serve">
+          <div class="flip reveal" style="--i:1" role="button" tabindex="0" aria-pressed="false" aria-label="Tipos de dados. Ative para ver para que serve">
             <div class="flip-inner">
               <div class="flip-frente">
-                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1c6fd6"/><path d="M26 16c-6 0-6 4-6 8s0 6-6 8c6 2 6 4 6 8s0 8 6 8M38 16c6 0 6 4 6 8s0 6 6 8c-6 2-6 4-6 8s0 8-6 8" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-                <h3>CSS</h3><p>A roupa</p><span class="dica-toque">toque para virar</span>
+                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f6fb8"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="ui-monospace,Consolas,monospace">int</text></svg>
+                <h3>Tipos de dados</h3><p>int, float, str e bool</p><span class="dica-toque">toque para virar</span>
               </div>
               <div class="flip-verso">
                 <h3>Para que serve</h3>
-                <p>Deixa tudo bonito: cores, tamanhos, posições e animações.</p>
-<pre><code data-lang="css">h1 {
-  color: purple;
-  font-size: 3rem;
-}</code></pre>
+                <p>Cada valor tem um tipo: inteiro, decimal, texto ou verdadeiro/falso.</p>
+<pre><code data-lang="py">idade = 15
+altura = 1.62
+nome = "Ana"
+ativo = True</code></pre>
               </div>
             </div>
           </div>
 
-          <div class="flip reveal" style="--i:2" role="button" tabindex="0" aria-pressed="false" aria-label="JavaScript. Ative para ver para que serve">
+          <div class="flip reveal" style="--i:2" role="button" tabindex="0" aria-pressed="false" aria-label="Entrada e saída. Ative para ver para que serve">
             <div class="flip-inner">
               <div class="flip-frente">
-                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbbf24"/><text x="32" y="44" text-anchor="middle" font-size="30" font-weight="800" fill="#1a0630" font-family="system-ui,sans-serif">JS</text></svg>
-                <h3>JavaScript</h3><p>O cérebro da página</p><span class="dica-toque">toque para virar</span>
+                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5b21b6"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="ui-monospace,Consolas,monospace">>_</text></svg>
+                <h3>Entrada e saída</h3><p>input e print</p><span class="dica-toque">toque para virar</span>
               </div>
               <div class="flip-verso">
                 <h3>Para que serve</h3>
-                <p>Faz a página reagir: cliques, jogos, contas e mensagens.</p>
-<pre><code data-lang="js">botao.onclick = () =&gt; {
-  alert("Oi!");
-};</code></pre>
+                <p>Lê o que a pessoa digita e mostra o resultado na tela.</p>
+<pre><code data-lang="py">nome = input("Nome? ")
+print("Olá,", nome)</code></pre>
               </div>
             </div>
           </div>
 
-          <div class="flip reveal" style="--i:3" role="button" tabindex="0" aria-pressed="false" aria-label="Python. Ative para ver para que serve">
+          <div class="flip reveal" style="--i:3" role="button" tabindex="0" aria-pressed="false" aria-label="Condicionais. Ative para ver para que serve">
             <div class="flip-inner">
               <div class="flip-frente">
-                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f4e9c"/><text x="32" y="43" text-anchor="middle" font-size="28" font-weight="800" fill="#fbbf24" font-family="system-ui,sans-serif">Py</text></svg>
-                <h3>Python</h3><p>Simples e poderosa</p><span class="dica-toque">toque para virar</span>
+                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#a21cf0"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="ui-monospace,Consolas,monospace">if</text></svg>
+                <h3>Condicionais</h3><p>if, elif e else</p><span class="dica-toque">toque para virar</span>
               </div>
               <div class="flip-verso">
                 <h3>Para que serve</h3>
-                <p>Automação, análise de dados e inteligência artificial.</p>
+                <p>O programa escolhe um caminho de acordo com uma condição.</p>
+<pre><code data-lang="py">if nota &gt;= 6:
+    print("Aprovado")
+else:
+    print("Recuperação")</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip reveal" style="--i:4" role="button" tabindex="0" aria-pressed="false" aria-label="Operadores. Ative para ver para que serve">
+            <div class="flip-inner">
+              <div class="flip-frente">
+                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12296b"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="ui-monospace,Consolas,monospace">+ −</text></svg>
+                <h3>Operadores</h3><p>Contas e comparações</p><span class="dica-toque">toque para virar</span>
+              </div>
+              <div class="flip-verso">
+                <h3>Para que serve</h3>
+                <p>Faz contas (+ - * /) e compara valores (==, >, <).</p>
+<pre><code data-lang="py">total = 10 + 5 * 2
+print(total)
+print(total &gt; 15)</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip reveal" style="--i:5" role="button" tabindex="0" aria-pressed="false" aria-label="Repetição. Ative para ver para que serve">
+            <div class="flip-inner">
+              <div class="flip-frente">
+                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#be185d"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="ui-monospace,Consolas,monospace">for</text></svg>
+                <h3>Repetição</h3><p>for e while</p><span class="dica-toque">toque para virar</span>
+              </div>
+              <div class="flip-verso">
+                <h3>Para que serve</h3>
+                <p>Repete um bloco de código sem escrever tudo de novo.</p>
 <pre><code data-lang="py">for i in range(3):
     print("Olá", i)</code></pre>
-              </div>
-            </div>
-          </div>
-
-          <div class="flip reveal" style="--i:4" role="button" tabindex="0" aria-pressed="false" aria-label="SQL. Ative para ver para que serve">
-            <div class="flip-inner">
-              <div class="flip-frente">
-                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#4da8f0"/><ellipse cx="32" cy="18" rx="16" ry="7" fill="#fff"/><path d="M16 18v14c0 4 7 7 16 7s16-3 16-7V18M16 32v14c0 4 7 7 16 7s16-3 16-7V32" stroke="#fff" stroke-width="4" fill="none"/></svg>
-                <h3>SQL</h3><p>Conversa com dados</p><span class="dica-toque">toque para virar</span>
-              </div>
-              <div class="flip-verso">
-                <h3>Para que serve</h3>
-                <p>Guarda e busca informações em um banco de dados.</p>
-<pre><code data-lang="sql">SELECT nome
-FROM alunos
-WHERE ano = 9;</code></pre>
-              </div>
-            </div>
-          </div>
-
-          <div class="flip reveal" style="--i:5" role="button" tabindex="0" aria-pressed="false" aria-label="Git. Ative para ver para que serve">
-            <div class="flip-inner">
-              <div class="flip-frente">
-                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1a0630"/><circle cx="20" cy="16" r="5" fill="#fff"/><circle cx="20" cy="48" r="5" fill="#fff"/><circle cx="44" cy="30" r="5" fill="#fff"/><path d="M20 21v22M20 38c0-8 24 0 24-8" stroke="#fff" stroke-width="4" fill="none"/></svg>
-                <h3>Git</h3><p>A máquina do tempo</p><span class="dica-toque">toque para virar</span>
-              </div>
-              <div class="flip-verso">
-                <h3>Para que serve</h3>
-                <p>Guarda o histórico do código e permite trabalhar em equipe.</p>
-<pre><code data-lang="sh">git add .
-git commit -m "meu site"
-git push</code></pre>
               </div>
             </div>
           </div>
@@ -258,27 +259,27 @@ git push</code></pre>
       </div>
     </section>
 
-    <!-- ===== 4. LABORATÓRIO AO VIVO ===== -->
+    <!-- ===== 4. LABORATÓRIO AO VIVO (mini-Python) ===== -->
     <section id="lab" class="secao" data-secao aria-labelledby="t-lab">
       <div class="container">
         <h2 id="t-lab" class="reveal" style="--i:1">Laboratório ao vivo</h2>
-        <p class="lead reveal" style="--i:2">Digite nas caixas e veja o resultado aparecer na hora.</p>
+        <p class="lead reveal" style="--i:2">Guarde um valor em uma variável e mostre depois. Escreva em Python e veja a saída e a memória na hora.</p>
         <div class="lab-barra reveal">
           <span class="rotulo">Exemplos:</span>
-          <button class="btn btn-pequeno" data-exemplo="botao">Botão que muda de cor</button>
-          <button class="btn btn-pequeno" data-exemplo="contador">Contador</button>
-          <button class="btn btn-pequeno" data-exemplo="cartao">Cartão animado</button>
+          <button class="btn btn-pequeno" data-exemplo="variavel">Guardar e mostrar uma variável</button>
+          <button class="btn btn-pequeno" data-exemplo="tipos">Tipos de dados</button>
+          <button class="btn btn-pequeno" data-exemplo="condicional">Condicional</button>
+          <button class="btn btn-pequeno" data-exemplo="repeticao">Repetição</button>
           <button class="btn btn-pequeno btn-contorno" id="lab-restaurar">↺ Restaurar</button>
         </div>
         <div class="lab">
           <div class="lab-editores">
-            <div class="lab-editor"><label for="lab-html">HTML</label><textarea id="lab-html" spellcheck="false"></textarea></div>
-            <div class="lab-editor"><label for="lab-css">CSS</label><textarea id="lab-css" spellcheck="false"></textarea></div>
-            <div class="lab-editor"><label for="lab-js">JavaScript</label><textarea id="lab-js" spellcheck="false"></textarea></div>
+            <div class="lab-editor"><label for="lab-py">Python</label><textarea id="lab-py" spellcheck="false"></textarea></div>
+            <div class="lab-acoes"><button class="btn" id="lab-executar">▶ Executar</button><span class="lab-dica">Também roda sozinho enquanto você digita. Este laboratório entende o básico do Python: variáveis, print, contas, if/else e for.</span></div>
           </div>
           <div class="lab-previa">
-            <div class="titulo-previa">Prévia (atualiza ao digitar)</div>
-            <iframe id="lab-iframe" title="Prévia do laboratório" sandbox="allow-scripts"></iframe>
+            <div class="titulo-previa">Resultado: saída e memória</div>
+            <iframe id="lab-iframe" title="Resultado do laboratório de Python" sandbox="allow-scripts"></iframe>
           </div>
         </div>
       </div>
@@ -311,7 +312,7 @@ git push</code></pre>
     <section id="quiz" class="secao" data-secao aria-labelledby="t-quiz">
       <div class="container">
         <h2 id="t-quiz" class="reveal" style="--i:1">Quiz</h2>
-        <p class="lead reveal" style="--i:2">Cinco perguntas rápidas. Será que você já pensa como programador?</p>
+        <p class="lead reveal" style="--i:2">Cinco perguntas rápidas sobre métodos ágeis. Será que você já manja?</p>
         <div class="quiz reveal" id="quiz-caixa" aria-live="polite"></div>
       </div>
     </section>
@@ -320,7 +321,7 @@ git push</code></pre>
     <section id="como" class="secao alt" data-secao aria-labelledby="t-como">
       <div class="container">
         <h2 id="t-como" class="reveal" style="--i:1">Como foi feito</h2>
-        <p class="lead reveal" style="--i:2">Cada aba mostra um pedaço real deste próprio site.</p>
+        <p class="lead reveal" style="--i:2">Cada aba mostra um pedaço real deste próprio site, inclusive o Laboratório de Python.</p>
 
         <div class="abas-site" role="tablist" aria-label="Como o site foi feito" id="abas-site">
           <button class="aba-site" role="tab" id="tab-vsc" aria-controls="p-vsc" aria-selected="true">VS Code</button>
@@ -346,7 +347,7 @@ git push</code></pre>
         <div class="painel" role="tabpanel" id="p-html" aria-labelledby="tab-html" hidden>
           <h3>HTML: o esqueleto</h3>
           <p class="analogia">🦴 É como o esqueleto do corpo: sem ele, nada fica de pé. Só depois vêm a roupa e os movimentos.</p>
-          <p>Este é o código HTML real do primeiro cartão do curso, lido ao vivo desta página:</p>
+          <p>Este é o código HTML real do primeiro cartão de "O que o curso oferece" (Python: variáveis e tipos), lido ao vivo desta página:</p>
           <pre><code id="html-real" data-lang="html"></code></pre>
         </div>
 
@@ -376,11 +377,21 @@ git push</code></pre>
         <!-- aba JS: o código mostrado é a própria função do script.js -->
         <div class="painel" role="tabpanel" id="p-js" aria-labelledby="tab-js" hidden>
           <h3>JavaScript: o cérebro</h3>
-          <p class="analogia">🧠 É como o cérebro: pensa, decide e manda o corpo agir. Aqui ele conta os números dos contadores.</p>
+          <p class="analogia">🧠 É como o cérebro: pensa, decide e manda o corpo agir. Aqui ele conta os números dos contadores e também roda o Python do Laboratório.</p>
+          <h4>1. Os contadores</h4>
           <pre><code id="js-real" data-lang="js"></code></pre>
           <div class="demo-linha">
             <button class="btn" id="btn-exec">▶ Executar animarContador(demo, 100)</button>
             <span class="numero-demo" id="demo-contador" aria-live="polite">0</span>
+          </div>
+          <h4>2. O Laboratório: guardar uma variável</h4>
+          <p>O site lê o seu Python e o traduz para JavaScript, linha por linha. Digite uma linha e veja a tradução real (a mesma função que roda o Laboratório):</p>
+          <div class="demo-traducao">
+            <label for="demo-py">Python</label>
+            <input id="demo-py" type="text" value='idade = 15' spellcheck="false" autocomplete="off">
+            <p class="seta-traducao" aria-hidden="true">↓ vira JavaScript</p>
+            <pre><code id="demo-js" data-lang="js" aria-live="polite"></code></pre>
+            <p class="demo-mem">Memória depois de executar: <output id="demo-mem">idade = 15</output></p>
           </div>
         </div>
 

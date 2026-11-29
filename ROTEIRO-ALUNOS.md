@@ -8,10 +8,10 @@
 | 1 | VS Code | 3 min | "Como foi feito" → aba **VS Code** + VS Code de verdade | Demo ao vivo com 3 edições (veja abaixo). Explique que o VS Code é a ferramenta que usamos para *fazer este site*; nas matérias de Pensamento Computacional e Mentorias TEC o estudo é na plataforma da Seduc. |
 | 2 | HTML | 2 min | "Como foi feito" → aba **HTML** | O cartão real, tag por tag. |
 | 3 | CSS | 2 min | aba **CSS** | Arrastar a duração da bolinha. |
-| 4 | JavaScript | 2 min | aba **JS** (e "Laboratório ao vivo") | Botão "Executar" e o contador. |
+| 4 | JavaScript | 2 min | **Laboratório ao vivo** + aba **JS** | No Laboratório: guardar uma variável em Python e mostrar (saída e memória). Na aba JS: o contador e a tradução de uma linha de Python para JavaScript. |
 | 5 | Deploy (GitHub Pages) | 2 min | aba **No ar** | Fluxo animado e o link do GitHub Pages. |
 
-Fechamento (30 s, qualquer um): seção **Feedback** (QR code), pedindo que a plateia escaneie e responda. Se sobrar tempo, um **Quiz** rápido.
+Fechamento (30 s, qualquer um): seção **Feedback** (QR code), pedindo que a plateia escaneie e responda. Se sobrar tempo, o **Quiz** de métodos ágeis (5 perguntas).
 
 ---
 
@@ -32,7 +32,7 @@ Três edições para a demo (VS Code de verdade, com Live Server):
 > "O CSS é a **roupa e a dança** da página. Ele escolhe as cores, o tamanho, as bordas arredondadas e também faz as coisas se mexerem. Esta bolinha usa um `@keyframes`: sobe e desce. Eu arrasto aqui e mudo a duração, e uma única linha muda tudo."
 
 **Aluno 4 — JavaScript**
-> "O JavaScript é o **cérebro**: pensa, decide e manda o corpo agir. Este código é a função que faz os números subirem, e é o código real deste site. Quando eu clico em 'Executar', ele conta de 0 até 100. Sem JavaScript, a página só ficaria parada."
+> "(No Laboratório, escrevam `nome = \"Ana\"` e `print(nome)` e mostrem a saída e a memória.) O JavaScript é o **cérebro**: pensa, decide e manda o corpo agir. Este código é a função que faz os números subirem, e é o código real deste site. Quando eu clico em 'Executar', ele conta de 0 até 100. Sem JavaScript, a página só ficaria parada."
 
 **Aluno 5 — Deploy**
 > "Como o site chega até vocês? Pensem numa **pizzaria**: a cozinha é o meu computador, o GitHub é o estoque onde a receita fica guardada e o GitHub Pages é o motoboy que entrega em casa. Eu envio o código para o GitHub, o GitHub Pages publica e eu recebo um link que qualquer pessoa abre no celular."
