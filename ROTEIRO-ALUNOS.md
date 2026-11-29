@@ -4,38 +4,38 @@
 
 | # | Aluno | Tempo | Seção do site | O que mostrar |
 |---|-------|-------|---------------|---------------|
-| 0 | Quem abre (qualquer um) | 1 min | Início + "O que o curso oferece" | O topo, as logos, a rosquinha de cartões (arrastem com o mouse!) e a seção **Plataforma da Seduc** (bibliotecavirtual.seduc.pi.gov.br). Mostrem as **matérias do 1º ano** (cards dentro da pasta: passem o mouse e cliquem). |
-| 1 | VS Code | 3 min | "Como foi feito" → aba **VS Code** + VS Code de verdade | Demo ao vivo com 3 edições (veja abaixo). Explique que o VS Code é a ferramenta que usamos para *fazer este site*; nas matérias de Pensamento Computacional e Mentorias TEC o estudo é na plataforma da Seduc. |
-| 2 | HTML | 2 min | "Como foi feito" → aba **HTML** | O cartão real, tag por tag. |
-| 3 | CSS | 2 min | aba **CSS** | Arrastar a duração da bolinha. |
-| 4 | JavaScript | 2 min | **Laboratório ao vivo** + aba **JS** | No Laboratório: guardar uma variável em Python e mostrar (saída e memória). Na aba JS: o contador e a tradução de uma linha de Python para JavaScript. |
-| 5 | Deploy (GitHub Pages) | 2 min | aba **No ar** | Fluxo animado e o link do GitHub Pages. |
+| 0 | Quem abre (qualquer um) | 1 min | Início + "O que o curso oferece" | O topo, as logos, a rosquinha de cartões (arrastem com o mouse!), a seção **Plataforma da Seduc** (bibliotecavirtual.seduc.pi.gov.br) e as **matérias do 1º ano** (cards dentro da pasta: passem o mouse e cliquem). |
+| 1 | VS Code | 3 min | "Como foi feito" → passos **1 Pasta** e **2 Arquivos** + VS Code de verdade | Criar a pasta e os três arquivos. Demo ao vivo com 3 edições (veja abaixo). |
+| 2 | HTML | 2 min | passo **2** (index.html) | O esqueleto da página, tag por tag. |
+| 3 | CSS | 2 min | passo **3 Variáveis** (style.css) | A variável `--cor` e o `var(--cor)`: mudar uma vez, muda tudo. |
+| 4 | JavaScript e Python | 2 min | passo **3** (script.js) + **Laboratório ao vivo** | A variável `cliques` que muda. No Laboratório: guardar `nome = "Ana"` em Python e mostrar (saída e memória). |
+| 5 | Juntar, No ar e Métodos ágeis | 2 min | passos **4 Juntar tudo** e **5 No ar** + bloco "Por que os métodos ágeis importam" | Clicar no botão do navegador, o link do GitHub Pages e o ciclo ágil animado. |
 
-Fechamento (30 s, qualquer um): seção **Feedback** (QR code), pedindo que a plateia escaneie e responda. Se sobrar tempo, o **Quiz** de métodos ágeis (5 perguntas).
+Fechamento (30 s, qualquer um): seção **Feedback** (QR code), pedindo que a plateia escaneie e responda. Se sobrar tempo, o **Quiz** de métodos ágeis (5 perguntas). Dica: o botão **▶ Tocar passo a passo** faz a simulação do VS Code rodar sozinha.
 
 ---
 
 ## Falas (3 a 4 linhas cada)
 
 **Aluno 1 — VS Code (demo ao vivo)**
-> "Eu vou mostrar onde a mágica acontece: o VS Code. Ele é uma **oficina**: tem a bancada e todas as ferramentas para montar um site. Olha só: eu mudo a cor no `:root`, salvo, e o site muda na hora. Quem escreve é o VS Code, quem executa é o navegador."
+> "Tudo começa no VS Code. Ele é uma **oficina**: tem a bancada e as ferramentas para montar um sistema. Primeiro criamos uma **pasta** e dentro dela os arquivos. Agora olha: eu mudo a cor, salvo, e o site muda na hora. Quem escreve é o VS Code, quem executa é o navegador."
 
 Três edições para a demo (VS Code de verdade, com Live Server):
 1. Em `style.css`, mude `--roxo-600` no `:root` (o roxo principal muda no site todo).
 2. Em `index.html`, mude o texto do `<h1 id="t-hero">` ou a frase `.hero-frase`.
-3. Em `style.css`, mude a duração de uma animação (por exemplo `70s` do `girar` da rosquinha, para `8s`).
+3. Em `style.css`, mude a duração de uma animação (por exemplo `6s` do `logo3d` em `.logo-badge`, para `2s`: a logo balança mais rápido).
 
 **Aluno 2 — HTML**
-> "O HTML é o **esqueleto** do corpo: sem ossos nada fica de pé. Cada pedaço da página é uma 'tag': `<h3>` é um título, `<p>` é um parágrafo, `<button>` é um botão. Este cartão que vocês veem foi feito só com essas peças."
+> "O HTML é o **esqueleto** do corpo: sem ossos nada fica de pé. Cada pedaço da página é uma 'tag': `<h1>` é um título, `<p>` é um parágrafo, `<button>` é um botão. Este botão que vocês veem na tela foi feito só com essas peças."
 
 **Aluno 3 — CSS**
-> "O CSS é a **roupa e a dança** da página. Ele escolhe as cores, o tamanho, as bordas arredondadas e também faz as coisas se mexerem. Esta bolinha usa um `@keyframes`: sobe e desce. Eu arrasto aqui e mudo a duração, e uma única linha muda tudo."
+> "O CSS é a **roupa** da página: cores, tamanhos e bordas. Aqui criamos uma **variável**: `--cor`, uma caixinha com etiqueta que guarda o roxo. Todo lugar que usa `var(--cor)` pega o valor dela. Se eu trocar a cor numa linha só, o site inteiro muda."
 
-**Aluno 4 — JavaScript**
-> "(No Laboratório, escrevam `nome = \"Ana\"` e `print(nome)` e mostrem a saída e a memória.) O JavaScript é o **cérebro**: pensa, decide e manda o corpo agir. Este código é a função que faz os números subirem, e é o código real deste site. Quando eu clico em 'Executar', ele conta de 0 até 100. Sem JavaScript, a página só ficaria parada."
+**Aluno 4 — JavaScript e Python**
+> "O JavaScript é o **cérebro**: pensa, decide e manda o corpo agir. A variável `cliques` guarda um número que muda a cada clique. No Python é parecido: `nome = "Ana"` guarda um texto. No Laboratório eu escrevo isso, aperto Executar e vocês veem a variável na memória."
 
-**Aluno 5 — Deploy**
-> "Como o site chega até vocês? Pensem numa **pizzaria**: a cozinha é o meu computador, o GitHub é o estoque onde a receita fica guardada e o GitHub Pages é o motoboy que entrega em casa. Eu envio o código para o GitHub, o GitHub Pages publica e eu recebo um link que qualquer pessoa abre no celular."
+**Aluno 5 — Juntar, No ar e Métodos ágeis**
+> "O index.html chama o CSS e o JavaScript, e o navegador junta tudo: é um **quebra-cabeça**. Para chegar até vocês usamos uma **pizzaria**: a cozinha é o meu computador, o GitHub guarda a receita e o GitHub Pages entrega em casa. E para não virar bagunça usamos **métodos ágeis**: lista de tarefas (backlog), ciclos curtos (sprints), conversa diária (daily) e feedback de vocês."
 
 ---
 
@@ -55,4 +55,4 @@ Deixem a seção **Feedback** (`#feedback`) na tela por uns 30 segundos. Antes d
 - [ ] Site aberto em tela cheia, internet não é necessária (o site funciona offline).
 - [ ] VS Code aberto na pasta do projeto, com o Live Server funcionando (só para a demo).
 - [ ] Cada aluno sabe qual seção é a sua e treinou a edição ao vivo.
-- [ ] Plano B: se o VS Code travar, mostrem o código na aba "Como foi feito" do próprio site e façam as edições no GitHub (botão de lápis).
+- [ ] Plano B: se o VS Code travar, usem a simulação da seção "Como foi feito" (botão ▶ Tocar passo a passo) e façam as edições no GitHub (botão de lápis).

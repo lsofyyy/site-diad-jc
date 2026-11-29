@@ -55,7 +55,7 @@ const REGRAS = {
     ["\\b(?:add|commit|push|init|status|clone)\\b", "func"],
   ],
   sql: [
-    ["\\b(?:SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|DELETE|AND|OR)\\b", "keyword"],
+    ["\\b(?:SELECT|FROM|WHERE|INSERT|INTO|VALUES|UPDATE|DELETE|AND|OR|CREATE|TABLE|INT|VARCHAR|DATE|PRIMARY|KEY|ORDER|BY)\\b", "keyword"],
     ["'[^']*'", "string"],
     ["\\b\\d+\\b", "number"],
   ],
@@ -91,20 +91,9 @@ function animarContador(el, alvo, duracao = 1500) {
   requestAnimationFrame(passo);
 }
 
-/* ---------- 3. TRECHOS REAIS NA ABA "COMO FOI FEITO" ---------- */
-(function trechosReais() {
-  // HTML: copia o primeiro cartão do curso, direto da página
-  const cartao = $("#curso .cartao").cloneNode(true);
-  cartao.classList.remove("visivel");
-  const linhas = cartao.outerHTML.split("\n");
-  const recuos = linhas.slice(1).filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length);
-  const menor = recuos.length ? Math.min(...recuos) : 0;
-  $("#html-real").textContent = linhas.map((l, i) => (i ? l.slice(menor) : l)).join("\n");
-  // JS: mostra o texto da função animarContador
-  $("#js-real").textContent = animarContador.toString();
-  // realça todos os blocos de código marcados com data-lang
-  $$("code[data-lang]").forEach((c) => { c.innerHTML = realcar(c.textContent, c.dataset.lang); });
-})();
+/* ---------- 3. REALCE DOS TRECHOS DE CÓDIGO ---------- */
+// pinta todos os blocos de código marcados com data-lang
+$$("code[data-lang]").forEach((c) => { c.innerHTML = realcar(c.textContent, c.dataset.lang); });
 
 /* ---------- 4. REVEAL AO ROLAR (IntersectionObserver) ---------- */
 const obsReveal = new IntersectionObserver((entradas) => {
@@ -314,27 +303,6 @@ $("#lab-restaurar").addEventListener("click", () => carregarExemplo(exemploAtual
 $("#lab-executar").addEventListener("click", executarLab);
 carregarExemplo("variavel");
 
-// aba "Como foi feito" → JS: mostra a tradução de UMA linha de Python (a mesma função do laboratório)
-(function demoTraducao() {
-  const entrada = $("#demo-py"), saida = $("#demo-js"), mem = $("#demo-mem");
-  function atualizar() {
-    const { js, nomes } = traduzirPython(entrada.value);
-    saida.innerHTML = realcar(js || "// escreva uma linha de Python", "js");
-    // mostra o valor guardado só quando a linha é "nome = valor simples" (não executa o que você digita)
-    const m = entrada.value.match(/^\s*([A-Za-z_]\w*)\s*=\s*([^=#].*?)\s*(?:#.*)?$/);
-    let valor;
-    if (m) {
-      const v = m[2];
-      if (/^-?\d+(\.\d+)?$/.test(v)) valor = Number(v);
-      else if (/^("[^"]*"|'[^']*')$/.test(v)) valor = v.slice(1, -1);
-      else if (v === "True") valor = true; else if (v === "False") valor = false; else if (v === "None") valor = null;
-    }
-    mem.textContent = nomes.length && valor !== undefined ? nomes[0] + " = " + fmtPy(valor, true) : "(use nome = valor, como idade = 15)";
-  }
-  entrada.addEventListener("input", atualizar);
-  atualizar();
-})();
-
 /* ---------- 10. QUIZ ---------- */
 const PERGUNTAS = [
   { p: "O que são métodos ágeis?", o: ["Um jeito de desenvolver em pequenas entregas, com a equipe colaborando", "Um tipo de computador muito rápido", "Uma linguagem de programação", "Um programa para desenhar telas"], c: 0, d: "Ágil é trabalhar em ciclos curtos, entregando aos poucos e ajustando o caminho." },
@@ -393,40 +361,210 @@ mostrarPergunta();
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // clicar fora também fecha
 })();
 
-/* ---------- 11. ABAS "COMO FOI FEITO" ---------- */
-const abasSite = $$("#abas-site [role=tab]");
-function mostrarAba(aba, foco) {
-  abasSite.forEach((a) => {
-    const ativa = a === aba;
-    a.setAttribute("aria-selected", ativa);
-    a.tabIndex = ativa ? 0 : -1;
-    $("#" + a.getAttribute("aria-controls")).hidden = !ativa;
-  });
-  if (foco) aba.focus();
-  if (aba.id === "tab-ar") rodarFluxo();
+/* ---------- 11. COMO FOI FEITO: o VS Code passo a passo ----------
+   Uma simulação do VS Code mostra: criar a pasta, os arquivos, as variáveis, juntar tudo e colocar no ar.
+   Cada passo é um objeto da lista PASSOS (árvore de pastas, código, terminal). */
+const HTML_BASE = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu sistema</title>
+</head>
+<body>
+  <h1 id="titulo">Olá, mundo!</h1>
+  <button id="botao">Clique aqui</button>
+</body>
+</html>`;
+const CSS_VARS = `:root {
+  --cor: #a21cf0;      /* variável do CSS */
 }
-abasSite.forEach((a, i) => {
-  a.addEventListener("click", () => mostrarAba(a));
-  a.addEventListener("keydown", (e) => { // setas, Home e End navegam entre as abas
-    const n = abasSite.length;
-    const alvo = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
-    if (alvo !== undefined) { e.preventDefault(); mostrarAba(abasSite[alvo], true); }
-  });
-});
-// CSS: o controle deslizante muda a variável --dur da bolinha
-$("#dur-range").addEventListener("input", (e) => {
-  $("#bolinha").style.setProperty("--dur", e.target.value + "s");
-  $("#dur-valor").textContent = Number(e.target.value).toFixed(1) + "s";
-});
-// JS: botão que executa o código mostrado
-$("#btn-exec").addEventListener("click", () => animarContador($("#demo-contador"), 100));
-// No ar: reinicia a animação do fluxo
+
+body {
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  padding: 2rem;
+}
+
+h1 {
+  color: var(--cor);   /* usa a variável */
+}
+
+button {
+  background: var(--cor);
+  color: white;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}`;
+const JS_VARS = `const titulo = document.getElementById("titulo"); // guarda o título
+const botao = document.getElementById("botao");   // guarda o botão
+let cliques = 0;                                  // variável que muda
+
+botao.addEventListener("click", () => {
+  cliques = cliques + 1;
+  titulo.textContent = "Cliques: " + cliques;
+});`;
+const HTML_FINAL = HTML_BASE
+  .replace('</head>', '  <link rel="stylesheet" href="style.css">   <!-- liga o CSS -->\n</head>')
+  .replace('</body>', '  <script src="script.js"></script>           <!-- liga o JS -->\n</body>');
+
+const ARV_BASE = [["site-diad-jc", 0], ["assets", 1]];
+const ARV_ARQ = [...ARV_BASE, ["index.html", 1], ["script.js", 1], ["style.css", 1]];
+const ABA_HTML = { nome: "index.html", lang: "html", codigo: HTML_BASE };
+const ABA_CSS = { nome: "style.css", lang: "css", codigo: CSS_VARS };
+const ABA_JS = { nome: "script.js", lang: "js", codigo: JS_VARS };
+const ABA_HTML_FINAL = { nome: "index.html", lang: "html", codigo: HTML_FINAL, destacar: [/stylesheet/, /script\.js/] };
+
+const PASSOS = [
+  { titulo: "Criar a pasta do projeto",
+    texto: "Todo projeto começa em uma pasta. No VS Code usamos Arquivo → Abrir Pasta, ou o terminal, como na tela. A subpasta assets guarda as imagens e as logos.",
+    analogia: "🗂️ É como montar uma gaveta com divisórias antes de guardar os documentos.",
+    arvore: ARV_BASE, abas: [], digitar: [], antes: true,
+    boasVindas: "// Pasta aberta!\n// Ainda está vazia.\n// No próximo passo vamos criar os arquivos.",
+    terminal: [{ cmd: "mkdir site-diad-jc" }, { cmd: "cd site-diad-jc" }, { cmd: "mkdir assets" }, { cmd: "code .", saida: "(abre o VS Code dentro da pasta)" }] },
+  { titulo: "Criar os arquivos",
+    texto: "Um arquivo para cada função: index.html é o esqueleto da página, style.css é a roupa e script.js é o cérebro. Começamos pelo esqueleto, o HTML.",
+    analogia: "🦴 Esqueleto, roupa e cérebro: cada parte cuida de uma coisa só.",
+    arvore: ARV_ARQ, abas: [ABA_HTML], digitar: ["index.html"], antes: true,
+    terminal: [{ cmd: "touch index.html style.css script.js" }] },
+  { titulo: "Criar as variáveis",
+    texto: "Variável é uma caixinha com nome que guarda um valor. No CSS ela começa com dois traços (--cor) e é usada com var(--cor). No JavaScript usamos const e let. Em Python é só nome = valor. Mude --cor uma vez e tudo que usa var(--cor) muda junto.",
+    analogia: "📦 É como uma caixa com etiqueta: o nome diz o que tem dentro e o valor pode mudar quando precisar.",
+    arvore: ARV_ARQ, abas: [ABA_HTML, ABA_CSS, ABA_JS], digitar: ["style.css", "script.js"], ativa: "style.css",
+    terminal: [{ saida: "✔ Arquivos salvos (Ctrl+S)", ok: true }] },
+  { titulo: "Juntar tudo",
+    texto: "O index.html chama o style.css e o script.js. O navegador lê o HTML, aplica o CSS e executa o JavaScript: as três partes viram um sistema que funciona. Clique no botão do navegador ao lado!",
+    analogia: "🧩 É como um quebra-cabeça: cada peça sozinha não faz nada, juntas formam a imagem.",
+    arvore: ARV_ARQ, abas: [ABA_HTML_FINAL, ABA_CSS, ABA_JS], digitar: [], ativa: "index.html", previa: true,
+    terminal: [{ saida: "▶ Live Server: Go Live\nServidor rodando em http://127.0.0.1:5500", ok: true }, { saida: "✔ Página aberta no navegador. A cada Ctrl+S ela atualiza sozinha.", ok: true }] },
+  { titulo: "Colocar no ar",
+    texto: "Com tudo funcionando, o terminal envia o projeto para o GitHub e o GitHub Pages o publica. O resultado é um link que qualquer pessoa abre no celular.",
+    analogia: "🍕 É como uma pizzaria: a cozinha faz, o GitHub guarda a receita e o GitHub Pages entrega em casa.",
+    arvore: ARV_ARQ, abas: [ABA_HTML_FINAL, ABA_CSS, ABA_JS], digitar: [], ativa: "index.html", previa: true,
+    terminal: [{ cmd: "git add ." }, { cmd: 'git commit -m "meu sistema"', saida: "[main 3f2a1c9] meu sistema\n 3 files changed" }, { cmd: "git push origin main", saida: "main -> main" }, { saida: "✔ Publicado pelo GitHub Pages: https://lsofyyy.github.io/site-diad-jc/", ok: true }] },
+];
+
+(function vscPassoAPasso() {
+  const arvore = $("#vsc-arvore"), abasEl = $("#vsc-abas"), editor = $("#vsc-editor"), term = $("#vsc-terminal"), iframe = $("#vsc-iframe");
+  const ICONES = { html: "📄", css: "🎨", js: "⚙️" };
+  let ficha = 0, passoAtual = 0, abaAtiva = null, abasAtuais = [], tocando = false;
+  const SEM_PREVIA = "<body style='font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0;color:#4b4470;text-align:center'><p>Ainda não abrimos no navegador.<br>Siga os passos! 🙂</p>";
+
+  // cada linha vira um <span class="ln">; linhas "destacar" ganham fundo amarelo (o que mudou)
+  function codigoHtml(texto, lang, destacar) {
+    return texto.split("\n").map((l) => `<span class="ln${destacar && destacar.some((re) => re.test(l)) ? " nova" : ""}">${realcar(l, lang) || " "}</span>`).join("");
+  }
+  // junta o index.html, o style.css e o script.js em uma página só (é o que o navegador faz)
+  function paginaFinal() {
+    return HTML_FINAL
+      .replace(/<link[^>]*style\.css[^>]*>/, () => "<style>" + CSS_VARS + "</style>")
+      .replace(/<script[^>]*script\.js[^>]*><\/script>/, () => "<script>" + JS_VARS + "<\/script>");
+  }
+  function desenharArvore(lista, anterior) {
+    arvore.innerHTML = "";
+    lista.forEach(([nome, nivel]) => {
+      const li = document.createElement("li");
+      const ehPasta = !nome.includes(".");
+      const ext = nome.split(".").pop();
+      li.className = "arq-item" + (anterior && !anterior.some((x) => x[0] === nome) ? " novo" : "");
+      li.style.setProperty("--n", nivel);
+      li.textContent = (ehPasta ? (nivel ? "📁 " : "▾ 📁 ") : (ICONES[ext] || "📄") + " ") + nome;
+      arvore.append(li);
+    });
+  }
+  function desenharAbas() {
+    abasEl.innerHTML = "";
+    abasAtuais.forEach((a) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "aba" + (a.nome === abaAtiva ? " ativo" : ""); b.textContent = a.nome;
+      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", a.nome === abaAtiva);
+      b.addEventListener("click", () => { ficha++; mostrarArquivo(a.nome); }); // cancela a digitação e mostra o arquivo inteiro
+      abasEl.append(b);
+    });
+  }
+  function mostrarArquivo(nome) {
+    const a = abasAtuais.find((x) => x.nome === nome); if (!a) return;
+    abaAtiva = nome; desenharAbas();
+    editor.innerHTML = codigoHtml(a.codigo, a.lang, a.destacar);
+    $$(".arq-item", arvore).forEach((li) => li.classList.toggle("ativo", li.textContent.trim().endsWith(nome)));
+  }
+  async function digitarArquivo(a, minha) {
+    abaAtiva = a.nome; desenharAbas();
+    $$(".arq-item", arvore).forEach((li) => li.classList.toggle("ativo", li.textContent.trim().endsWith(a.nome)));
+    const passo = reduzir ? a.codigo.length : 4;
+    for (let i = 0; i <= a.codigo.length; i += passo) {
+      if (minha !== ficha) return false;
+      editor.innerHTML = codigoHtml(a.codigo.slice(0, i), a.lang);
+      editor.scrollTop = editor.scrollHeight;
+      if (i < a.codigo.length) await esperar(22);
+    }
+    editor.innerHTML = codigoHtml(a.codigo, a.lang, a.destacar);
+    return true;
+  }
+  async function terminalizar(itens, minha, instantaneo) {
+    term.innerHTML = "";
+    for (const it of itens) {
+      const linha = document.createElement("div"); term.append(linha);
+      if (it.cmd) {
+        linha.innerHTML = '<span class="t-cmd">$ </span>'; const txt = document.createElement("span"); linha.append(txt);
+        for (const letra of it.cmd) { txt.textContent += letra; if (!instantaneo && !reduzir) await esperar(28); if (minha !== ficha) return false; }
+        if (!instantaneo && !reduzir) await esperar(250);
+        if (it.saida) { const s = document.createElement("div"); s.textContent = it.saida; term.append(s); }
+      } else { linha.textContent = it.saida; if (it.ok) linha.className = "t-ok"; }
+      if (!instantaneo && !reduzir) await esperar(350);
+      if (minha !== ficha) return false;
+    }
+    const fim = document.createElement("div"); fim.innerHTML = '<span class="t-cmd">$ </span><span class="t-cursor"></span>'; term.append(fim);
+    return true;
+  }
+  // mostra um passo. instantaneo = sem animação de digitação
+  async function irParaPasso(i, instantaneo) {
+    const minha = ++ficha, p = PASSOS[i], ant = i ? PASSOS[i - 1].arvore : null;
+    passoAtual = i;
+    $$("#vsc-passos button").forEach((b) => { if (+b.dataset.passo === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+    $("#vsc-num").textContent = `Passo ${i + 1} de ${PASSOS.length}`;
+    $("#vsc-titulo").textContent = p.titulo; $("#vsc-texto").textContent = p.texto; $("#vsc-analogia").textContent = p.analogia;
+    desenharArvore(p.arvore, ant);
+    abasAtuais = p.abas; abaAtiva = p.ativa || (p.abas[0] && p.abas[0].nome) || null; desenharAbas();
+    iframe.srcdoc = p.previa ? paginaFinal() : SEM_PREVIA;
+    editor.innerHTML = p.abas.length ? "" : codigoHtml(p.boasVindas, "js");
+    term.innerHTML = "";
+    if (instantaneo) { if (abaAtiva) mostrarArquivo(abaAtiva); await terminalizar(p.terminal, minha, true); return true; }
+    const digitar = async () => {
+      for (const nome of p.digitar) { if (!(await digitarArquivo(p.abas.find((a) => a.nome === nome), minha))) return false; }
+      if (!p.digitar.length && abaAtiva) mostrarArquivo(abaAtiva);
+      else if (p.ativa) mostrarArquivo(p.ativa === p.digitar[p.digitar.length - 1] ? p.ativa : p.digitar[0] || p.ativa);
+      return true;
+    };
+    if (p.antes) { if (!(await terminalizar(p.terminal, minha))) return false; return digitar(); }
+    if (!(await digitar())) return false;
+    return terminalizar(p.terminal, minha);
+  }
+  async function tocar() {
+    const botao = $("#vsc-tocar");
+    if (tocando) { tocando = false; botao.textContent = "▶ Tocar passo a passo"; irParaPasso(passoAtual, true); return; }
+    tocando = true; botao.textContent = "⏸ Parar";
+    for (let i = 0; i < PASSOS.length && tocando; i++) {
+      const completo = await irParaPasso(i);
+      if (!completo || !tocando) break;
+      await esperar(reduzir ? 800 : 2800);
+    }
+    tocando = false; botao.textContent = "▶ Tocar passo a passo";
+  }
+  $$("#vsc-passos button").forEach((b) => b.addEventListener("click", () => { tocando = false; $("#vsc-tocar").textContent = "▶ Tocar passo a passo"; irParaPasso(+b.dataset.passo); }));
+  $("#vsc-tocar").addEventListener("click", tocar);
+  irParaPasso(0, true); // começa já mostrando o passo 1
+})();
+
+/* ---------- 11b. CICLO ÁGIL: acende passo a passo ---------- */
 function rodarFluxo() {
-  const f = $("#fluxo");
+  const f = $("#fluxo-agil");
   f.classList.remove("rodando"); void f.offsetWidth; // força o navegador a "reiniciar"
   f.classList.add("rodando");
 }
 $("#btn-fluxo").addEventListener("click", rodarFluxo);
+new IntersectionObserver((es, ob) => es.forEach((e) => { if (e.isIntersecting) { rodarFluxo(); ob.disconnect(); } }), { threshold: 0.6 }).observe($("#fluxo-agil"));
 
 /* ---------- 12. HERO: símbolos de programação no fundo ---------- */
 (function simbolos() {

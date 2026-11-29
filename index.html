@@ -7,8 +7,8 @@
   <meta name="description" content="Conheça o curso de Desenvolvimento de Sistemas do CETI Gov. João Clímaco D'Almeida: lógica, programação, banco de dados e muito mais.">
   <meta name="theme-color" content="#1a0630">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=20261129a">
-  <script src="script.js?v=20261129a" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261129b">
+  <script src="script.js?v=20261129b" defer></script>
 </head>
 <body>
 
@@ -155,8 +155,9 @@
     <!-- ===== 3. LINGUAGEM: PYTHON (o básico visto no curso) ===== -->
     <section id="linguagens" class="secao alt" data-secao aria-labelledby="t-ling">
       <div class="container">
-        <h2 id="t-ling" class="reveal" style="--i:1">Linguagem: Python</h2>
-        <p class="lead reveal" style="--i:2">No curso começamos pelo básico do Python. Toque em um cartão para ver para que serve e um mini exemplo.</p>
+        <h2 id="t-ling" class="reveal" style="--i:1">Linguagens</h2>
+        <p class="lead reveal" style="--i:2">No curso vemos o básico de Python e de SQL. Toque em um cartão para ver para que serve e um mini exemplo.</p>
+        <h3 class="grupo-lang reveal">🐍 Python</h3>
         <div class="grade-lang">
 
           <div class="flip reveal" style="--i:0" role="button" tabindex="0" aria-pressed="false" aria-label="Variáveis. Ative para ver para que serve">
@@ -256,6 +257,60 @@ print(total &gt; 15)</code></pre>
           </div>
 
         </div>
+
+        <h3 class="grupo-lang reveal">🗄️ SQL</h3>
+        <div class="grade-lang">
+
+          <div class="flip reveal" style="--i:0" role="button" tabindex="0" aria-pressed="false" aria-label="Tipos de dados. Ative para ver para que serve">
+            <div class="flip-inner">
+              <div class="flip-frente">
+                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f6fb8"/><text x="32" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="ui-monospace,Consolas,monospace">INT</text></svg>
+                <h3>Tipos de dados</h3><p>INT, VARCHAR e DATE</p><span class="dica-toque">toque para virar</span>
+              </div>
+              <div class="flip-verso">
+                <h3>Para que serve</h3>
+                <p>Cada coluna guarda um tipo: número inteiro, texto ou data.</p>
+<pre><code data-lang="sql">id INT
+nome VARCHAR(50)
+nascimento DATE</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip reveal" style="--i:1" role="button" tabindex="0" aria-pressed="false" aria-label="Criar tabelas. Ative para ver para que serve">
+            <div class="flip-inner">
+              <div class="flip-frente">
+                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#12296b"/><text x="32" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="ui-monospace,Consolas,monospace">TAB</text></svg>
+                <h3>Criar tabelas</h3><p>CREATE TABLE</p><span class="dica-toque">toque para virar</span>
+              </div>
+              <div class="flip-verso">
+                <h3>Para que serve</h3>
+                <p>Cria a tabela onde as informações ficam organizadas em linhas e colunas.</p>
+<pre><code data-lang="sql">CREATE TABLE alunos (
+  id INT,
+  nome VARCHAR(50)
+);</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip reveal" style="--i:2" role="button" tabindex="0" aria-pressed="false" aria-label="Mostrar informações. Ative para ver para que serve">
+            <div class="flip-inner">
+              <div class="flip-frente">
+                <svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#4a0c80"/><text x="32" y="40" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="ui-monospace,Consolas,monospace">SEL</text></svg>
+                <h3>Mostrar informações</h3><p>SELECT</p><span class="dica-toque">toque para virar</span>
+              </div>
+              <div class="flip-verso">
+                <h3>Para que serve</h3>
+                <p>Busca e mostra os dados que estão guardados na tabela.</p>
+<pre><code data-lang="sql">SELECT nome
+FROM alunos
+WHERE id = 1;</code></pre>
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -317,102 +372,76 @@ print(total &gt; 15)</code></pre>
       </div>
     </section>
 
-    <!-- ===== 7. COMO FOI FEITO (5 abas) ===== -->
+    <!-- ===== 7. COMO FOI FEITO: tudo no VS Code ===== -->
     <section id="como" class="secao alt" data-secao aria-labelledby="t-como">
       <div class="container">
         <h2 id="t-como" class="reveal" style="--i:1">Como foi feito</h2>
-        <p class="lead reveal" style="--i:2">Cada aba mostra um pedaço real deste próprio site, inclusive o Laboratório de Python.</p>
+        <p class="lead reveal" style="--i:2">Tudo nasce no VS Code. Acompanhe, passo a passo, como uma pasta vazia vira um sistema que funciona.</p>
 
-        <div class="abas-site" role="tablist" aria-label="Como o site foi feito" id="abas-site">
-          <button class="aba-site" role="tab" id="tab-vsc" aria-controls="p-vsc" aria-selected="true">VS Code</button>
-          <button class="aba-site" role="tab" id="tab-html" aria-controls="p-html" aria-selected="false" tabindex="-1">HTML</button>
-          <button class="aba-site" role="tab" id="tab-css" aria-controls="p-css" aria-selected="false" tabindex="-1">CSS</button>
-          <button class="aba-site" role="tab" id="tab-js" aria-controls="p-js" aria-selected="false" tabindex="-1">JS</button>
-          <button class="aba-site" role="tab" id="tab-ar" aria-controls="p-ar" aria-selected="false" tabindex="-1">No ar</button>
+        <!-- escolha o passo (ou toque tudo): o script.js desenha a pasta, o código e o terminal -->
+        <div class="vsc-controle reveal">
+          <ol class="vsc-passos" id="vsc-passos" aria-label="Passos">
+            <li><button type="button" data-passo="0"><b>1</b> Pasta</button></li>
+            <li><button type="button" data-passo="1"><b>2</b> Arquivos</button></li>
+            <li><button type="button" data-passo="2"><b>3</b> Variáveis</button></li>
+            <li><button type="button" data-passo="3"><b>4</b> Juntar tudo</button></li>
+            <li><button type="button" data-passo="4"><b>5</b> No ar</button></li>
+          </ol>
+          <button type="button" class="btn btn-pequeno" id="vsc-tocar">▶ Tocar passo a passo</button>
         </div>
 
-        <!-- aba VS Code -->
-        <div class="painel" role="tabpanel" id="p-vsc" aria-labelledby="tab-vsc">
-          <h3>VS Code: a oficina</h3>
-          <p class="analogia">🔧 É como uma oficina: tem bancada, ferramentas e tudo à mão para montar o projeto.</p>
-          <p>Todo o site foi escrito em três arquivos de texto, dentro de uma pasta:</p>
-<pre><code data-lang="sh">site-diad-jc/
-├── index.html    ← o esqueleto
-├── style.css     ← a roupa e o movimento
-├── script.js     ← o cérebro
-└── assets/       ← a logo e o ícone</code></pre>
-        </div>
-
-        <!-- aba HTML: o trecho é copiado da própria página pelo script.js -->
-        <div class="painel" role="tabpanel" id="p-html" aria-labelledby="tab-html" hidden>
-          <h3>HTML: o esqueleto</h3>
-          <p class="analogia">🦴 É como o esqueleto do corpo: sem ele, nada fica de pé. Só depois vêm a roupa e os movimentos.</p>
-          <p>Este é o código HTML real do primeiro cartão de "O que o curso oferece" (Python: variáveis e tipos), lido ao vivo desta página:</p>
-          <pre><code id="html-real" data-lang="html"></code></pre>
-        </div>
-
-        <!-- aba CSS -->
-        <div class="painel" role="tabpanel" id="p-css" aria-labelledby="tab-css" hidden>
-          <h3>CSS: a roupa e o movimento</h3>
-          <p class="analogia">👕 É como a roupa e a dança: o CSS escolhe as cores e também faz as coisas se mexerem.</p>
-<pre><code data-lang="css">:root {
-  --roxo-600: #a21cf0;
-}
-@keyframes pular {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-60px); }
-}
-.bolinha {
-  animation: pular var(--dur, 1s) ease-in-out infinite;
-}</code></pre>
-          <div class="demo-linha">
-            <div class="palco"><div class="bolinha" id="bolinha" aria-hidden="true"></div></div>
-            <div class="demo-controle">
-              <label for="dur-range">Duração: <output id="dur-valor">1.0s</output></label>
-              <input type="range" id="dur-range" min="0.3" max="3" step="0.1" value="1">
+        <div class="vsc-layout reveal">
+          <div class="vsc" role="group" aria-label="Simulação do VS Code">
+            <div class="vsc-titulo"><i></i><i></i><i></i><span>site-diad-jc — Visual Studio Code (simulação)</span></div>
+            <div class="vsc-corpo">
+              <div class="explorer">
+                <p class="exp-titulo">Explorer</p>
+                <ul id="vsc-arvore"></ul>
+              </div>
+              <div class="editor-area">
+                <div class="abas" id="vsc-abas" aria-label="Arquivos abertos"></div>
+                <pre class="editor" id="vsc-editor" tabindex="0" aria-label="Código do passo atual" aria-live="off"></pre>
+              </div>
+            </div>
+            <div class="terminal" id="vsc-terminal" aria-label="Terminal simulado" aria-live="off"></div>
+          </div>
+          <div class="vsc-lateral">
+            <article class="vsc-explica" aria-live="polite">
+              <p class="vsc-num" id="vsc-num"></p>
+              <h3 id="vsc-titulo"></h3>
+              <p id="vsc-texto"></p>
+              <p class="analogia" id="vsc-analogia"></p>
+            </article>
+            <div class="previa-vsc">
+              <div class="titulo-previa">Navegador: o sistema funcionando</div>
+              <iframe id="vsc-iframe" title="Prévia do sistema criado no VS Code" sandbox="allow-scripts"></iframe>
             </div>
           </div>
         </div>
 
-        <!-- aba JS: o código mostrado é a própria função do script.js -->
-        <div class="painel" role="tabpanel" id="p-js" aria-labelledby="tab-js" hidden>
-          <h3>JavaScript: o cérebro</h3>
-          <p class="analogia">🧠 É como o cérebro: pensa, decide e manda o corpo agir. Aqui ele conta os números dos contadores e também roda o Python do Laboratório.</p>
-          <h4>1. Os contadores</h4>
-          <pre><code id="js-real" data-lang="js"></code></pre>
-          <div class="demo-linha">
-            <button class="btn" id="btn-exec">▶ Executar animarContador(demo, 100)</button>
-            <span class="numero-demo" id="demo-contador" aria-live="polite">0</span>
-          </div>
-          <h4>2. O Laboratório: guardar uma variável</h4>
-          <p>O site lê o seu Python e o traduz para JavaScript, linha por linha. Digite uma linha e veja a tradução real (a mesma função que roda o Laboratório):</p>
-          <div class="demo-traducao">
-            <label for="demo-py">Python</label>
-            <input id="demo-py" type="text" value='idade = 15' spellcheck="false" autocomplete="off">
-            <p class="seta-traducao" aria-hidden="true">↓ vira JavaScript</p>
-            <pre><code id="demo-js" data-lang="js" aria-live="polite"></code></pre>
-            <p class="demo-mem">Memória depois de executar: <output id="demo-mem">idade = 15</output></p>
-          </div>
+        <!-- por que os métodos ágeis importam -->
+        <h3 class="ag-titulo reveal">Por que os métodos ágeis importam</h3>
+        <p class="lead reveal">Escrever código é só uma parte: um projeto de verdade também precisa de organização.</p>
+        <div class="ag-grade">
+          <article class="ag-card reveal"><span class="emoji" aria-hidden="true">📋</span><h4>Backlog</h4><p>A lista do que precisa ser feito, em ordem de prioridade. Ninguém esquece nada nem começa pelo que menos importa.</p></article>
+          <article class="ag-card reveal" style="--i:1"><span class="emoji" aria-hidden="true">🏃</span><h4>Sprint</h4><p>Ciclos curtos com uma meta. A cada ciclo, uma parte do sistema já funciona, em vez de esperar tudo ficar pronto.</p></article>
+          <article class="ag-card reveal" style="--i:2"><span class="emoji" aria-hidden="true">☀️</span><h4>Daily Scrum</h4><p>Uma conversa rápida por dia: o que fiz, o que vou fazer e o que me trava. Os problemas aparecem cedo.</p></article>
+          <article class="ag-card reveal" style="--i:3"><span class="emoji" aria-hidden="true">💬</span><h4>Feedback</h4><p>Mostrar o resultado e ouvir as pessoas. Este site mudou várias vezes por causa de opiniões: cores, textos e até as perguntas do formulário.</p></article>
         </div>
-
-        <!-- aba No ar -->
-        <div class="painel" role="tabpanel" id="p-ar" aria-labelledby="tab-ar" hidden>
-          <h3>No ar: do código ao link</h3>
-          <p class="analogia">🍕 É como uma pizzaria: a cozinha faz, o estoque guarda a receita e o motoboy entrega em casa.</p>
-          <div class="fluxo" id="fluxo">
-            <div class="passo" style="--i:0"><span class="emoji" aria-hidden="true">💻</span>Código</div>
-            <span class="fluxo-seta" style="--i:1" aria-hidden="true">→</span>
-            <div class="passo" style="--i:1"><span class="emoji" aria-hidden="true">🐙</span>GitHub</div>
-            <span class="fluxo-seta" style="--i:2" aria-hidden="true">→</span>
-            <div class="passo" style="--i:2"><span class="emoji" aria-hidden="true">🌍</span>GitHub Pages</div>
-            <span class="fluxo-seta" style="--i:3" aria-hidden="true">→</span>
-            <div class="passo" style="--i:3"><span class="emoji" aria-hidden="true">🔗</span>Link</div>
-          </div>
-          <button class="btn btn-pequeno" id="btn-fluxo">↺ Ver de novo</button>
+        <div class="fluxo reveal" id="fluxo-agil" aria-label="Ciclo ágil">
+          <div class="passo" style="--i:0"><span class="emoji" aria-hidden="true">📋</span>Backlog</div>
+          <span class="fluxo-seta" style="--i:1" aria-hidden="true">→</span>
+          <div class="passo" style="--i:1"><span class="emoji" aria-hidden="true">🏃</span>Sprint</div>
+          <span class="fluxo-seta" style="--i:2" aria-hidden="true">→</span>
+          <div class="passo" style="--i:2"><span class="emoji" aria-hidden="true">☀️</span>Daily</div>
+          <span class="fluxo-seta" style="--i:3" aria-hidden="true">→</span>
+          <div class="passo" style="--i:3"><span class="emoji" aria-hidden="true">🚀</span>Entrega</div>
+          <span class="fluxo-seta" style="--i:4" aria-hidden="true">→</span>
+          <div class="passo" style="--i:4"><span class="emoji" aria-hidden="true">💬</span>Feedback</div>
         </div>
+        <p class="ag-conclusao reveal"><strong>Resultado:</strong> menos retrabalho, entregas que funcionam e uma equipe alinhada, do primeiro arquivo no VS Code até o sistema no ar. <button type="button" class="btn btn-pequeno" id="btn-fluxo">↺ Ver o ciclo de novo</button></p>
       </div>
     </section>
-
 
     <!-- ===== 8. FEEDBACK POR QR CODE ===== -->
     <section id="feedback" class="secao" data-secao aria-labelledby="t-fb">
