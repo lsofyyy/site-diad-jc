@@ -538,3 +538,24 @@ code, pre { font-family: var(--fonte-mono); }
   .js .pasta.visivel .carta { animation: none; }
   .anel .cartao { position: static; transform: none; backface-visibility: visible; }
 }
+
+
+/* ---------- 13c. COMO FOI FEITO: Windows + VS Code ---------- */
+[hidden] { display: none !important; }
+.palco { min-width: 0; }
+.win { background: var(--branco); border-radius: 14px; box-shadow: var(--sombra-forte); overflow: hidden; border: 1px solid var(--roxo-100); }
+.win-titulo { background: #e9e4f5; padding: .55rem .9rem; display: flex; justify-content: space-between; font-size: .85rem; color: #333; }
+.win-endereco { background: #f6f3fc; padding: .45rem .9rem; font-size: .8rem; color: #555; border-bottom: 1px solid var(--roxo-100); }
+.win-corpo { position: relative; min-height: 290px; padding: 1rem; }
+.win-corpo ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; }
+.win-pasta { padding: .5rem .8rem; border-radius: 8px; font-size: .95rem; }
+.win-pasta.editando { background: #cde4ff; outline: 1px solid #5aa0f0; }
+.win-pasta.editando::after { content: "|"; animation: piscar 1s steps(1) infinite; }
+.win-menu { position: absolute; left: 38%; top: 28%; width: 190px; background: #fff; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); border: 1px solid #ddd; padding: .3rem; font-size: .85rem; }
+.win-menu p { margin: 0; padding: .3rem .6rem; border-radius: 5px; }
+.win-menu p.sel { background: #cde4ff; }
+.win-sub { position: absolute; left: 100%; top: 4.2rem; width: 190px; background: #fff; border-radius: 8px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); border: 1px solid #ddd; padding: .3rem; }
+.win-legenda { margin: 0; background: var(--roxo-900); color: var(--branco); padding: .7rem 1rem; font-size: .95rem; }
+.git-card { background: var(--roxo-100); border-radius: var(--raio); padding: 1.1rem 1.4rem; }
+.git-card h4 { color: var(--roxo-800); margin: 0 0 .3rem; font-size: 1.1rem; }
+.git-card p { margin: 0; font-size: .95rem; }

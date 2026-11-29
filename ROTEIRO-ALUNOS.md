@@ -5,37 +5,32 @@
 | # | Aluno | Tempo | Seção do site | O que mostrar |
 |---|-------|-------|---------------|---------------|
 | 0 | Quem abre (qualquer um) | 1 min | Início + "O que o curso oferece" | O topo, as logos, a rosquinha de cartões (arrastem com o mouse!), a seção **Plataforma da Seduc** (bibliotecavirtual.seduc.pi.gov.br) e as **matérias do 1º ano** (cards dentro da pasta: passem o mouse e cliquem). |
-| 1 | VS Code | 3 min | "Como foi feito" → passos **1 Pasta** e **2 Arquivos** + VS Code de verdade | Criar a pasta e os três arquivos. Demo ao vivo com 3 edições (veja abaixo). |
-| 2 | HTML | 2 min | passo **2** (index.html) | O esqueleto da página, tag por tag. |
-| 3 | CSS | 2 min | passo **3 Variáveis** (style.css) | A variável `--cor` e o `var(--cor)`: mudar uma vez, muda tudo. |
-| 4 | JavaScript e Python | 2 min | passo **3** (script.js) + **Laboratório ao vivo** | A variável `cliques` que muda. No Laboratório: guardar `nome = "Ana"` em Python e mostrar (saída e memória). |
-| 5 | Juntar, No ar e Métodos ágeis | 2 min | passos **4 Juntar tudo** e **5 No ar** + bloco "Por que os métodos ágeis importam" | Clicar no botão do navegador, o link do GitHub Pages e o ciclo ágil animado. |
+| 1 | Pasta e arquivo | 2 min | "Como foi feito" → passos **1 Pasta** e **2 Arquivo** | Criar a pasta no Windows e o arquivo `programa.py` no VS Code (de verdade, ao vivo). |
+| 2 | Variáveis | 2 min | passo **3 Variáveis** + **Laboratório ao vivo** | `nome = "Ana"`, os tipos (str, int, float, bool). No Laboratório: guardar e mostrar a memória. |
+| 3 | Print | 2 min | passo **4 Mostrar** | `print()` mostrando as variáveis; rodar no terminal com `python programa.py`. |
+| 4 | Se e Repetir | 2 min | passo **5 Se e Repetir** | O `if/else` decidindo e o `for` repetindo; mudar a nota e rodar de novo. |
+| 5 | Tudo junto, Git e Métodos ágeis | 2 min | passo **6 Tudo junto** + cartão "Git em 1 minuto" + bloco "Por que os métodos ágeis importam" | O programa completo funcionando, o Git explicado de forma simples e o ciclo ágil animado. |
 
-Fechamento (30 s, qualquer um): seção **Feedback** (QR code), pedindo que a plateia escaneie e responda. Se sobrar tempo, o **Quiz** de métodos ágeis (5 perguntas). Dica: o botão **▶ Tocar passo a passo** faz a simulação do VS Code rodar sozinha.
+Fechamento (30 s, qualquer um): seção **Feedback** (QR code), pedindo que a plateia escaneie e responda. Se sobrar tempo, o **Quiz** de métodos ágeis (5 perguntas). Dica: o botão **▶ Tocar passo a passo** faz a simulação rodar sozinha.
 
 ---
 
 ## Falas (3 a 4 linhas cada)
 
-**Aluno 1 — VS Code (demo ao vivo)**
-> "Tudo começa no VS Code. Ele é uma **oficina**: tem a bancada e as ferramentas para montar um sistema. Primeiro criamos uma **pasta** e dentro dela os arquivos. Agora olha: eu mudo a cor, salvo, e o site muda na hora. Quem escreve é o VS Code, quem executa é o navegador."
+**Aluno 1 — Pasta e arquivo (demo ao vivo)**
+> "Todo projeto começa em uma **pasta**: é a gaveta onde guardamos tudo. Abrimos ela no VS Code, que é a nossa **oficina**, e criamos um arquivo chamado `programa.py`. O `.py` avisa que é Python. Agora o caderno está pronto para escrever."
 
-Três edições para a demo (VS Code de verdade, com Live Server):
-1. Em `style.css`, mude `--roxo-600` no `:root` (o roxo principal muda no site todo).
-2. Em `index.html`, mude o texto do `<h1 id="t-hero">` ou a frase `.hero-frase`.
-3. Em `style.css`, mude a duração de uma animação (por exemplo `6s` do `logo3d` em `.logo-badge`, para `2s`: a logo balança mais rápido).
+**Aluno 2 — Variáveis**
+> "Variável é uma **caixinha com etiqueta**. Em `nome = "Ana"` a etiqueta é `nome` e o conteúdo é `Ana`. Também guardamos números e verdadeiro ou falso. Reparem: rodei o arquivo e nada apareceu, porque variável só guarda."
 
-**Aluno 2 — HTML**
-> "O HTML é o **esqueleto** do corpo: sem ossos nada fica de pé. Cada pedaço da página é uma 'tag': `<h1>` é um título, `<p>` é um parágrafo, `<button>` é um botão. Este botão que vocês veem na tela foi feito só com essas peças."
+**Aluno 3 — Print**
+> "Para ver o que está dentro da caixinha usamos o `print()`. É o programa falando com a gente. Eu salvo, abro o terminal, digito `python programa.py` e o resultado aparece embaixo."
 
-**Aluno 3 — CSS**
-> "O CSS é a **roupa** da página: cores, tamanhos e bordas. Aqui criamos uma **variável**: `--cor`, uma caixinha com etiqueta que guarda o roxo. Todo lugar que usa `var(--cor)` pega o valor dela. Se eu trocar a cor numa linha só, o site inteiro muda."
+**Aluno 4 — Se e Repetir**
+> "O `if` é um **semáforo**: se a nota é 6 ou mais, aprovada; senão, recuperação. O `for` é uma **esteira**: repete a mesma tarefa três vezes. Vou mudar a nota para 4 e rodar de novo: a resposta muda sozinha."
 
-**Aluno 4 — JavaScript e Python**
-> "O JavaScript é o **cérebro**: pensa, decide e manda o corpo agir. A variável `cliques` guarda um número que muda a cada clique. No Python é parecido: `nome = "Ana"` guarda um texto. No Laboratório eu escrevo isso, aperto Executar e vocês veem a variável na memória."
-
-**Aluno 5 — Juntar, No ar e Métodos ágeis**
-> "O index.html chama o CSS e o JavaScript, e o navegador junta tudo: é um **quebra-cabeça**. Para chegar até vocês usamos uma **pizzaria**: a cozinha é o meu computador, o GitHub guarda a receita e o GitHub Pages entrega em casa. E para não virar bagunça usamos **métodos ágeis**: lista de tarefas (backlog), ciclos curtos (sprints), conversa diária (daily) e feedback de vocês."
+**Aluno 5 — Tudo junto, Git e Métodos ágeis**
+> "Juntamos variáveis, print, if e for em um programa só e ele funciona. O **Git** é o 'salvar jogo' do código: guarda cada versão. E para o projeto não virar bagunça usamos **métodos ágeis**: lista de tarefas (backlog), ciclos curtos (sprints), conversa diária (daily) e o feedback de vocês."
 
 ---
 
@@ -53,6 +48,6 @@ Deixem a seção **Feedback** (`#feedback`) na tela por uns 30 segundos. Antes d
 
 ## Checklist antes de começar
 - [ ] Site aberto em tela cheia, internet não é necessária (o site funciona offline).
-- [ ] VS Code aberto na pasta do projeto, com o Live Server funcionando (só para a demo).
+- [ ] VS Code aberto, com Python instalado (teste `python --version` no terminal) e uma pasta vazia para criar ao vivo.
 - [ ] Cada aluno sabe qual seção é a sua e treinou a edição ao vivo.
 - [ ] Plano B: se o VS Code travar, usem a simulação da seção "Como foi feito" (botão ▶ Tocar passo a passo) e façam as edições no GitHub (botão de lápis).

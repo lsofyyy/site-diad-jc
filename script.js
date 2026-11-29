@@ -361,115 +361,109 @@ mostrarPergunta();
   dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // clicar fora também fecha
 })();
 
-/* ---------- 11. COMO FOI FEITO: o VS Code passo a passo ----------
-   Uma simulação do VS Code mostra: criar a pasta, os arquivos, as variáveis, juntar tudo e colocar no ar.
-   Cada passo é um objeto da lista PASSOS (árvore de pastas, código, terminal). */
-const HTML_BASE = `<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Meu sistema</title>
-</head>
-<body>
-  <h1 id="titulo">Olá, mundo!</h1>
-  <button id="botao">Clique aqui</button>
-</body>
-</html>`;
-const CSS_VARS = `:root {
-  --cor: #a21cf0;      /* variável do CSS */
+/* ---------- 11. COMO FOI FEITO: do zero ao programa Python ----------
+   Passo 1: criar a pasta no Windows. Passos 2 a 6: o VS Code (arquivo .py, variáveis, print, if e for, tudo junto).
+   O resultado do terminal é calculado de verdade pelo mesmo tradutor Python do Laboratório. */
+const PY_VARS = `# programa.py
+# variável = caixinha com nome que guarda um valor
+nome = "Ana"       # texto (str)
+idade = 15         # número inteiro (int)
+nota = 7.5         # número com vírgula (float)
+aprovada = True    # verdadeiro ou falso (bool)`;
+const PY_PRINT = PY_VARS + `
+
+# print() mostra o valor na tela
+print("Aluna:", nome)
+print("Idade:", idade)
+print("Nota:", nota)`;
+const PY_COND = PY_PRINT + `
+
+# condicional: o programa decide o que fazer
+if nota >= 6:
+    print("Situação: aprovada")
+else:
+    print("Situação: recuperação")
+
+# repetição: faz a mesma coisa várias vezes
+for i in range(1, 4):
+    print("Tarefa", i, "concluída")`;
+const PY_FINAL = `# programa.py: meu primeiro programa
+nome = "Ana"
+idade = 15
+nota = 7.5
+
+print(f"{nome} tem {idade} anos")
+
+if nota >= 6:
+    print("Situação: aprovada")
+else:
+    print("Situação: recuperação")
+
+total = 0
+for i in range(1, 4):
+    total = total + i
+    print("Tarefa", i, "concluída")
+
+print("Total de tarefas:", total)`;
+
+// roda o código Python (nosso, escrito acima) com o tradutor do Laboratório e devolve o que apareceria no terminal
+function rodarPy(py) {
+  try {
+    let saida = "";
+    const print = (...x) => { saida += x.map((v) => fmtPy(v)).join(" ") + "\n"; };
+    new Function("print", "fmtPy", traduzirPython(py).js)(print, fmtPy);
+    return saida.trimEnd();
+  } catch (e) { return "Erro: " + e.message; }
 }
 
-body {
-  font-family: system-ui, sans-serif;
-  text-align: center;
-  padding: 2rem;
-}
-
-h1 {
-  color: var(--cor);   /* usa a variável */
-}
-
-button {
-  background: var(--cor);
-  color: white;
-  border: 0;
-  padding: 10px 18px;
-  border-radius: 10px;
-  cursor: pointer;
-}`;
-const JS_VARS = `const titulo = document.getElementById("titulo"); // guarda o título
-const botao = document.getElementById("botao");   // guarda o botão
-let cliques = 0;                                  // variável que muda
-
-botao.addEventListener("click", () => {
-  cliques = cliques + 1;
-  titulo.textContent = "Cliques: " + cliques;
-});`;
-const HTML_FINAL = HTML_BASE
-  .replace('</head>', '  <link rel="stylesheet" href="style.css">   <!-- liga o CSS -->\n</head>')
-  .replace('</body>', '  <script src="script.js"></script>           <!-- liga o JS -->\n</body>');
-
-const ARV_BASE = [["site-diad-jc", 0], ["assets", 1]];
-const ARV_ARQ = [...ARV_BASE, ["index.html", 1], ["script.js", 1], ["style.css", 1]];
-const ABA_HTML = { nome: "index.html", lang: "html", codigo: HTML_BASE };
-const ABA_CSS = { nome: "style.css", lang: "css", codigo: CSS_VARS };
-const ABA_JS = { nome: "script.js", lang: "js", codigo: JS_VARS };
-const ABA_HTML_FINAL = { nome: "index.html", lang: "html", codigo: HTML_FINAL, destacar: [/stylesheet/, /script\.js/] };
+const ARV_PASTA = [["meu-projeto", 0]];
+const ARV_ARQ = [["meu-projeto", 0], ["programa.py", 1]];
+const aba = (codigo, destacar) => [{ nome: "programa.py", lang: "py", codigo, destacar }];
+const rodar = (codigo) => [{ cmd: "python programa.py", saida: rodarPy(codigo) }];
 
 const PASSOS = [
-  { titulo: "Criar a pasta do projeto",
-    texto: "Todo projeto começa em uma pasta. No VS Code usamos Arquivo → Abrir Pasta, ou o terminal, como na tela. A subpasta assets guarda as imagens e as logos.",
-    analogia: "🗂️ É como montar uma gaveta com divisórias antes de guardar os documentos.",
-    arvore: ARV_BASE, abas: [], digitar: [], antes: true,
-    boasVindas: "// Pasta aberta!\n// Ainda está vazia.\n// No próximo passo vamos criar os arquivos.",
-    terminal: [{ cmd: "mkdir site-diad-jc" }, { cmd: "cd site-diad-jc" }, { cmd: "mkdir assets" }, { cmd: "code .", saida: "(abre o VS Code dentro da pasta)" }] },
-  { titulo: "Criar os arquivos",
-    texto: "Um arquivo para cada função: index.html é o esqueleto da página, style.css é a roupa e script.js é o cérebro. Começamos pelo esqueleto, o HTML.",
-    analogia: "🦴 Esqueleto, roupa e cérebro: cada parte cuida de uma coisa só.",
-    arvore: ARV_ARQ, abas: [ABA_HTML], digitar: ["index.html"], antes: true,
-    terminal: [{ cmd: "touch index.html style.css script.js" }] },
+  { titulo: "Criar a pasta do projeto", windows: true,
+    texto: "Todo projeto começa em uma pasta. No Windows: botão direito num espaço vazio → Novo → Pasta, e dar um nome (sem acentos nem espaços, como meu-projeto). É nela que vamos guardar tudo.",
+    analogia: "🗂️ É como separar uma gaveta só para o seu projeto: tudo fica no mesmo lugar." },
+  { titulo: "Abrir no VS Code e criar o arquivo",
+    texto: "Abrimos a pasta no VS Code (Arquivo → Abrir Pasta) e criamos um arquivo novo. A extensão diz a linguagem: programa.py é Python (o que vemos no curso) e programa.js seria JavaScript. Escolhemos .py.",
+    analogia: "📓 O arquivo é o caderno onde o programa será escrito, e a extensão .py é a capa que diz em que língua ele está.",
+    arvore: ARV_ARQ, abas: aba("# programa.py\n# Escreva o seu programa aqui\n"), digitar: true, terminal: [] },
   { titulo: "Criar as variáveis",
-    texto: "Variável é uma caixinha com nome que guarda um valor. No CSS ela começa com dois traços (--cor) e é usada com var(--cor). No JavaScript usamos const e let. Em Python é só nome = valor. Mude --cor uma vez e tudo que usa var(--cor) muda junto.",
-    analogia: "📦 É como uma caixa com etiqueta: o nome diz o que tem dentro e o valor pode mudar quando precisar.",
-    arvore: ARV_ARQ, abas: [ABA_HTML, ABA_CSS, ABA_JS], digitar: ["style.css", "script.js"], ativa: "style.css",
-    terminal: [{ saida: "✔ Arquivos salvos (Ctrl+S)", ok: true }] },
-  { titulo: "Juntar tudo",
-    texto: "O index.html chama o style.css e o script.js. O navegador lê o HTML, aplica o CSS e executa o JavaScript: as três partes viram um sistema que funciona. Clique no botão do navegador ao lado!",
-    analogia: "🧩 É como um quebra-cabeça: cada peça sozinha não faz nada, juntas formam a imagem.",
-    arvore: ARV_ARQ, abas: [ABA_HTML_FINAL, ABA_CSS, ABA_JS], digitar: [], ativa: "index.html", previa: true,
-    terminal: [{ saida: "▶ Live Server: Go Live\nServidor rodando em http://127.0.0.1:5500", ok: true }, { saida: "✔ Página aberta no navegador. A cada Ctrl+S ela atualiza sozinha.", ok: true }] },
-  { titulo: "Colocar no ar",
-    texto: "Com tudo funcionando, o terminal envia o projeto para o GitHub e o GitHub Pages o publica. O resultado é um link que qualquer pessoa abre no celular.",
-    analogia: "🍕 É como uma pizzaria: a cozinha faz, o GitHub guarda a receita e o GitHub Pages entrega em casa.",
-    arvore: ARV_ARQ, abas: [ABA_HTML_FINAL, ABA_CSS, ABA_JS], digitar: [], ativa: "index.html", previa: true,
-    terminal: [{ cmd: "git add ." }, { cmd: 'git commit -m "meu sistema"', saida: "[main 3f2a1c9] meu sistema\n 3 files changed" }, { cmd: "git push origin main", saida: "main -> main" }, { saida: "✔ Publicado pelo GitHub Pages: https://lsofyyy.github.io/site-diad-jc/", ok: true }] },
+    texto: "Variável é uma caixinha com nome que guarda um valor: nome = \"Ana\". Cada valor tem um tipo: texto (str), inteiro (int), decimal (float) ou verdadeiro/falso (bool). Rode o arquivo e você verá que nada aparece: variáveis só guardam.",
+    analogia: "📦 Caixa com etiqueta: o nome diz o que tem dentro e o conteúdo pode mudar quando precisar.",
+    arvore: ARV_ARQ, abas: aba(PY_VARS), digitar: true, terminal: [{ saida: "(nada aparece ainda: as variáveis só guardam os valores)" }] },
+  { titulo: "Mostrar na tela com print",
+    texto: "O print() mostra o valor da variável na tela. Agora sim: salvamos (Ctrl+S) e rodamos no terminal com python programa.py. O resultado aparece embaixo.",
+    analogia: "🗣️ O print() é o programa falando: ele lê a caixinha e conta o que tem dentro.",
+    arvore: ARV_ARQ, abas: aba(PY_PRINT, [/^print|# print/]), digitar: true, terminal: rodar(PY_PRINT) },
+  { titulo: "Condicionais e repetições",
+    texto: "O if/else faz o programa decidir: se a nota é 6 ou mais, aprovada; senão, recuperação. O for repete um bloco: aqui, 3 vezes. A recuada (4 espaços) mostra o que pertence a cada bloco.",
+    analogia: "🚦 O if é um semáforo que escolhe o caminho; o for é a esteira que repete a mesma tarefa várias vezes.",
+    arvore: ARV_ARQ, abas: aba(PY_COND, [/condicional|repetição|^if|^else|^for|^    /]), digitar: true, terminal: rodar(PY_COND) },
+  { titulo: "Tudo junto funcionando",
+    texto: "Juntamos variáveis, print, if e for em um programa só. O total é somado dentro da repetição e o terminal mostra o resultado completo. Mude a nota para 4, salve e rode de novo: a situação muda sozinha!",
+    analogia: "🧩 Cada peça sozinha faz pouco; juntas formam um programa que decide, repete e responde.",
+    arvore: ARV_ARQ, abas: aba(PY_FINAL, [/total|f"/]), digitar: false, terminal: rodar(PY_FINAL) },
 ];
 
 (function vscPassoAPasso() {
-  const arvore = $("#vsc-arvore"), abasEl = $("#vsc-abas"), editor = $("#vsc-editor"), term = $("#vsc-terminal"), iframe = $("#vsc-iframe");
-  const ICONES = { html: "📄", css: "🎨", js: "⚙️" };
+  const arvore = $("#vsc-arvore"), abasEl = $("#vsc-abas"), editor = $("#vsc-editor"), term = $("#vsc-terminal");
+  const ICONES = { py: "🐍", js: "⚙️" };
   let ficha = 0, passoAtual = 0, abaAtiva = null, abasAtuais = [], tocando = false;
-  const SEM_PREVIA = "<body style='font-family:system-ui;display:grid;place-items:center;height:100vh;margin:0;color:#4b4470;text-align:center'><p>Ainda não abrimos no navegador.<br>Siga os passos! 🙂</p>";
 
   // cada linha vira um <span class="ln">; linhas "destacar" ganham fundo amarelo (o que mudou)
   function codigoHtml(texto, lang, destacar) {
     return texto.split("\n").map((l) => `<span class="ln${destacar && destacar.some((re) => re.test(l)) ? " nova" : ""}">${realcar(l, lang) || " "}</span>`).join("");
-  }
-  // junta o index.html, o style.css e o script.js em uma página só (é o que o navegador faz)
-  function paginaFinal() {
-    return HTML_FINAL
-      .replace(/<link[^>]*style\.css[^>]*>/, () => "<style>" + CSS_VARS + "</style>")
-      .replace(/<script[^>]*script\.js[^>]*><\/script>/, () => "<script>" + JS_VARS + "<\/script>");
   }
   function desenharArvore(lista, anterior) {
     arvore.innerHTML = "";
     lista.forEach(([nome, nivel]) => {
       const li = document.createElement("li");
       const ehPasta = !nome.includes(".");
-      const ext = nome.split(".").pop();
       li.className = "arq-item" + (anterior && !anterior.some((x) => x[0] === nome) ? " novo" : "");
       li.style.setProperty("--n", nivel);
-      li.textContent = (ehPasta ? (nivel ? "📁 " : "▾ 📁 ") : (ICONES[ext] || "📄") + " ") + nome;
+      li.textContent = (ehPasta ? "📁 " : (ICONES[nome.split(".").pop()] || "📄") + " ") + nome;
       arvore.append(li);
     });
   }
@@ -477,29 +471,20 @@ const PASSOS = [
     abasEl.innerHTML = "";
     abasAtuais.forEach((a) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "aba" + (a.nome === abaAtiva ? " ativo" : ""); b.textContent = a.nome;
-      b.setAttribute("role", "tab"); b.setAttribute("aria-selected", a.nome === abaAtiva);
-      b.addEventListener("click", () => { ficha++; mostrarArquivo(a.nome); }); // cancela a digitação e mostra o arquivo inteiro
+      b.type = "button"; b.className = "aba ativo"; b.textContent = a.nome;
       abasEl.append(b);
     });
   }
-  function mostrarArquivo(nome) {
-    const a = abasAtuais.find((x) => x.nome === nome); if (!a) return;
-    abaAtiva = nome; desenharAbas();
-    editor.innerHTML = codigoHtml(a.codigo, a.lang, a.destacar);
-    $$(".arq-item", arvore).forEach((li) => li.classList.toggle("ativo", li.textContent.trim().endsWith(nome)));
-  }
   async function digitarArquivo(a, minha) {
-    abaAtiva = a.nome; desenharAbas();
-    $$(".arq-item", arvore).forEach((li) => li.classList.toggle("ativo", li.textContent.trim().endsWith(a.nome)));
-    const passo = reduzir ? a.codigo.length : 4;
+    const passo = reduzir ? a.codigo.length : 3;
     for (let i = 0; i <= a.codigo.length; i += passo) {
       if (minha !== ficha) return false;
       editor.innerHTML = codigoHtml(a.codigo.slice(0, i), a.lang);
       editor.scrollTop = editor.scrollHeight;
-      if (i < a.codigo.length) await esperar(22);
+      if (i < a.codigo.length) await esperar(20);
     }
     editor.innerHTML = codigoHtml(a.codigo, a.lang, a.destacar);
+    editor.scrollTop = 0;
     return true;
   }
   async function terminalizar(itens, minha, instantaneo) {
@@ -508,38 +493,51 @@ const PASSOS = [
       const linha = document.createElement("div"); term.append(linha);
       if (it.cmd) {
         linha.innerHTML = '<span class="t-cmd">$ </span>'; const txt = document.createElement("span"); linha.append(txt);
-        for (const letra of it.cmd) { txt.textContent += letra; if (!instantaneo && !reduzir) await esperar(28); if (minha !== ficha) return false; }
-        if (!instantaneo && !reduzir) await esperar(250);
-        if (it.saida) { const s = document.createElement("div"); s.textContent = it.saida; term.append(s); }
-      } else { linha.textContent = it.saida; if (it.ok) linha.className = "t-ok"; }
-      if (!instantaneo && !reduzir) await esperar(350);
+        for (const letra of it.cmd) { txt.textContent += letra; if (!instantaneo && !reduzir) await esperar(40); if (minha !== ficha) return false; }
+        if (!instantaneo && !reduzir) await esperar(350);
+        if (it.saida) { const s = document.createElement("div"); s.className = "t-ok"; s.textContent = it.saida; term.append(s); }
+      } else linha.textContent = it.saida;
       if (minha !== ficha) return false;
     }
     const fim = document.createElement("div"); fim.innerHTML = '<span class="t-cmd">$ </span><span class="t-cursor"></span>'; term.append(fim);
     return true;
   }
+  // passo 1: a pasta sendo criada no Windows (botão direito → Novo → Pasta → nome)
+  async function animarWindows(minha, instantaneo) {
+    const lista = $("#win-lista"), menu = $("#win-menu"), sub = $("#win-sub"), leg = $("#win-legenda"), novo = $("#win-novo"), pasta = $("#win-pasta");
+    const final = () => { menu.hidden = true; sub.hidden = true; lista.innerHTML = '<li class="win-pasta">📁 meu-projeto</li>'; leg.textContent = "Pronto! A pasta meu-projeto foi criada."; };
+    lista.innerHTML = ""; menu.hidden = true; sub.hidden = true; novo.classList.remove("sel"); pasta.classList.remove("sel");
+    if (instantaneo || reduzir) { final(); return true; }
+    const pausa = async (ms) => { await esperar(ms); return minha === ficha; };
+    leg.textContent = "1. Clique com o botão direito em um espaço vazio";
+    if (!(await pausa(1400))) return false; menu.hidden = false;
+    if (!(await pausa(1000))) return false; leg.textContent = "2. Escolha Novo → Pasta"; novo.classList.add("sel"); sub.hidden = false;
+    if (!(await pausa(1200))) return false; pasta.classList.add("sel");
+    if (!(await pausa(900))) return false;
+    menu.hidden = true;
+    const li = document.createElement("li"); li.className = "win-pasta editando"; lista.append(li);
+    leg.textContent = "3. Digite o nome e tecle Enter";
+    for (const letra of "meu-projeto") { li.textContent = (li.textContent || "📁 ") + letra; if (!(await pausa(130))) return false; }
+    if (!(await pausa(700))) return false;
+    final(); return true;
+  }
   // mostra um passo. instantaneo = sem animação de digitação
   async function irParaPasso(i, instantaneo) {
-    const minha = ++ficha, p = PASSOS[i], ant = i ? PASSOS[i - 1].arvore : null;
+    const minha = ++ficha, p = PASSOS[i], ant = i > 1 ? PASSOS[i - 1].arvore : ARV_PASTA;
     passoAtual = i;
     $$("#vsc-passos button").forEach((b) => { if (+b.dataset.passo === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
     $("#vsc-num").textContent = `Passo ${i + 1} de ${PASSOS.length}`;
     $("#vsc-titulo").textContent = p.titulo; $("#vsc-texto").textContent = p.texto; $("#vsc-analogia").textContent = p.analogia;
+    $("#vsc-win").hidden = !p.windows; $("#vsc-janela").hidden = !!p.windows;
+    if (p.windows) return animarWindows(minha, instantaneo);
     desenharArvore(p.arvore, ant);
-    abasAtuais = p.abas; abaAtiva = p.ativa || (p.abas[0] && p.abas[0].nome) || null; desenharAbas();
-    iframe.srcdoc = p.previa ? paginaFinal() : SEM_PREVIA;
-    editor.innerHTML = p.abas.length ? "" : codigoHtml(p.boasVindas, "js");
+    abasAtuais = p.abas; desenharAbas();
+    $$(".arq-item", arvore).forEach((li) => li.classList.toggle("ativo", li.textContent.includes("programa.py")));
     term.innerHTML = "";
-    if (instantaneo) { if (abaAtiva) mostrarArquivo(abaAtiva); await terminalizar(p.terminal, minha, true); return true; }
-    const digitar = async () => {
-      for (const nome of p.digitar) { if (!(await digitarArquivo(p.abas.find((a) => a.nome === nome), minha))) return false; }
-      if (!p.digitar.length && abaAtiva) mostrarArquivo(abaAtiva);
-      else if (p.ativa) mostrarArquivo(p.ativa === p.digitar[p.digitar.length - 1] ? p.ativa : p.digitar[0] || p.ativa);
-      return true;
-    };
-    if (p.antes) { if (!(await terminalizar(p.terminal, minha))) return false; return digitar(); }
-    if (!(await digitar())) return false;
-    return terminalizar(p.terminal, minha);
+    if (instantaneo || !p.digitar) {
+      editor.innerHTML = codigoHtml(p.abas[0].codigo, "py", p.abas[0].destacar);
+    } else if (!(await digitarArquivo(p.abas[0], minha))) return false;
+    return terminalizar(p.terminal, minha, instantaneo);
   }
   async function tocar() {
     const botao = $("#vsc-tocar");
@@ -548,7 +546,7 @@ const PASSOS = [
     for (let i = 0; i < PASSOS.length && tocando; i++) {
       const completo = await irParaPasso(i);
       if (!completo || !tocando) break;
-      await esperar(reduzir ? 800 : 2800);
+      await esperar(reduzir ? 800 : 2500);
     }
     tocando = false; botao.textContent = "▶ Tocar passo a passo";
   }
