@@ -7,8 +7,8 @@
   <meta name="description" content="Conheça o curso de Desenvolvimento de Sistemas do CETI Gov. João Clímaco D'Almeida: lógica, programação, banco de dados e muito mais.">
   <meta name="theme-color" content="#1a0630">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css?v=20261129c">
-  <script src="script.js?v=20261129c" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261130a">
+  <script src="script.js?v=20261130a" defer></script>
 </head>
 <body>
 
@@ -367,8 +367,19 @@ WHERE id = 1;</code></pre>
     <section id="quiz" class="secao" data-secao aria-labelledby="t-quiz">
       <div class="container">
         <h2 id="t-quiz" class="reveal" style="--i:1">Quiz</h2>
-        <p class="lead reveal" style="--i:2">Cinco perguntas rápidas sobre métodos ágeis. Será que você já manja?</p>
-        <div class="quiz reveal" id="quiz-caixa" aria-live="polite"></div>
+        <p class="lead reveal" style="--i:2">Gire a roleta (arraste com o mouse ou o dedo, ou aperte o botão) e responda a pergunta sorteada. Também dá para escolher o número.</p>
+        <div class="quiz-layout reveal">
+          <!-- roleta: o script.js desenha as fatias e calcula a física do giro -->
+          <div class="roleta-bloco">
+            <div class="roleta-caixa">
+              <div class="roleta-ponteiro" aria-hidden="true"></div>
+              <svg id="roleta" viewBox="-110 -110 220 220" aria-hidden="true"><g id="roleta-g"></g></svg>
+            </div>
+            <button type="button" class="btn" id="roleta-girar">🎡 Girar a roleta</button>
+            <div class="roleta-nums" id="roleta-nums" role="group" aria-label="Escolher a pergunta pelo número"></div>
+          </div>
+          <div class="quiz" id="quiz-caixa" aria-live="polite"></div>
+        </div>
       </div>
     </section>
 

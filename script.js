@@ -312,12 +312,21 @@ const PERGUNTAS = [
   { p: "No Scrum, quem decide o que vem primeiro no Backlog?", o: ["O Scrum Master, sozinho", "O Product Owner", "Quem chegar primeiro", "O sistema operacional"], c: 1, d: "O Product Owner cuida do Backlog. O Scrum Master ajuda o time a seguir o Scrum." },
 ];
 const caixaQuiz = $("#quiz-caixa");
-let qi = 0, pontos = 0;
-function mostrarPergunta() {
-  const q = PERGUNTAS[qi];
+const NQ = PERGUNTAS.length;
+let feitas = new Set(), pontos = 0, perguntaAtual = null;
+
+// tela de espera: pede para girar a roleta
+function esperandoGiro(msg) {
+  perguntaAtual = null;
+  caixaQuiz.innerHTML = `<div class="quiz-espera"><span class="emoji" aria-hidden="true">🎡</span><p>${esc(msg)}</p></div>`;
+}
+// mostra a pergunta sorteada (n = 0 a 4)
+function mostrarPergunta(n) {
+  perguntaAtual = n;
+  const q = PERGUNTAS[n];
   caixaQuiz.innerHTML = `
-    <div class="quiz-topo"><span>Pergunta ${qi + 1} de ${PERGUNTAS.length}</span><span>Pontos: ${pontos}</span></div>
-    <div class="quiz-barra" aria-hidden="true"><div style="width:${(qi / PERGUNTAS.length) * 100}%"></div></div>
+    <div class="quiz-topo"><span>Pergunta ${n + 1}</span><span>Respondidas: ${feitas.size}/${NQ} · Pontos: ${pontos}</span></div>
+    <div class="quiz-barra" aria-hidden="true"><div style="width:${(feitas.size / NQ) * 100}%"></div></div>
     <h3>${esc(q.p)}</h3>
     <div class="opcoes">${q.o.map((t, i) => `<button class="opcao" data-i="${i}">${esc(t)}</button>`).join("")}</div>
     <p class="feedback" role="status"></p>
@@ -325,27 +334,123 @@ function mostrarPergunta() {
   $$(".opcao", caixaQuiz).forEach((b) => b.addEventListener("click", () => responder(+b.dataset.i)));
 }
 function responder(i) {
-  const q = PERGUNTAS[qi], ok = i === q.c;
+  const q = PERGUNTAS[perguntaAtual], ok = i === q.c;
   const botoes = $$(".opcao", caixaQuiz);
   botoes.forEach((b) => (b.disabled = true));
   botoes[i].classList.add(ok ? "certa" : "errada");
   botoes[q.c].classList.add("certa");
   if (ok) pontos++;
+  feitas.add(perguntaAtual); marcarFeitas();
   const fb = $(".feedback", caixaQuiz);
   fb.className = "feedback " + (ok ? "ok" : "erro");
   fb.textContent = (ok ? "✅ Isso aí! " : "❌ Quase! ") + q.d;
   const prox = $("#quiz-prox");
   prox.hidden = false;
-  prox.textContent = qi === PERGUNTAS.length - 1 ? "Ver resultado" : "Próxima →";
-  prox.addEventListener("click", () => { qi++; qi < PERGUNTAS.length ? mostrarPergunta() : fimQuiz(); });
+  const fim = feitas.size === NQ;
+  prox.textContent = fim ? "Ver resultado" : "🎡 Girar de novo";
+  prox.addEventListener("click", () => { if (fim) fimQuiz(); else { esperandoGiro("Gire a roleta para sortear a próxima pergunta."); $("#roleta-girar").focus(); } });
   prox.focus();
 }
 function fimQuiz() {
-  const msg = pontos === PERGUNTAS.length ? "Você já manja de métodos ágeis! 🏆" : pontos >= 3 ? "Muito bem! Falta pouco para virar craque do Scrum. 💪" : "Sem problema: no curso você aprende tudo isso. 🌱";
-  caixaQuiz.innerHTML = `<div class="quiz-fim"><div class="nota">${pontos}/${PERGUNTAS.length}</div><h3>${msg}</h3><button class="btn" id="quiz-again">↺ Jogar de novo</button></div>`;
-  $("#quiz-again").addEventListener("click", () => { qi = 0; pontos = 0; mostrarPergunta(); });
+  const msg = pontos === NQ ? "Você já manja de métodos ágeis! 🏆" : pontos >= 3 ? "Muito bem! Falta pouco para virar craque do Scrum. 💪" : "Sem problema: no curso você aprende tudo isso. 🌱";
+  caixaQuiz.innerHTML = `<div class="quiz-fim"><div class="nota">${pontos}/${NQ}</div><h3>${msg}</h3><button class="btn" id="quiz-again">↺ Jogar de novo</button></div>`;
+  $("#quiz-again").addEventListener("click", () => { feitas.clear(); pontos = 0; marcarFeitas(); esperandoGiro("Gire a roleta para sortear a primeira pergunta."); });
 }
-mostrarPergunta();
+// a roleta sorteou a pergunta n
+function sortear(n) {
+  if (feitas.has(n)) esperandoGiro(`A pergunta ${n + 1} já foi respondida. Gire de novo!`);
+  else mostrarPergunta(n);
+}
+
+/* ---------- 10b. ROLETA FÍSICA ----------
+   O giro tem velocidade (graus por segundo) que vai diminuindo com o atrito até parar.
+   Dá para arrastar e soltar (a velocidade do arrasto vira a força do giro). */
+const ROLETA_G = $("#roleta-g"), ROLETA_PONTEIRO = $(".roleta-ponteiro"), ROLETA_NUMS = $("#roleta-nums");
+(function desenharRoleta() {
+  const F = 360 / NQ, R = 100, pt = (r, ang) => [(r * Math.sin((ang * Math.PI) / 180)).toFixed(2), (-r * Math.cos((ang * Math.PI) / 180)).toFixed(2)];
+  let html = "";
+  for (let k = 0; k < NQ; k++) {
+    const c = k * F, [x0, y0] = pt(R, c - F / 2), [x1, y1] = pt(R, c + F / 2), [tx, ty] = pt(62, c);
+    html += `<path class="fatia f${k}" data-k="${k}" d="M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z"/>`;
+    html += `<text class="roleta-n" x="${tx}" y="${ty}" transform="rotate(${c} ${tx} ${ty})">${k + 1}</text>`;
+    const [px, py] = pt(R - 3, c + F / 2); html += `<circle class="roleta-pino" cx="${px}" cy="${py}" r="2.6"/>`;
+  }
+  html += '<circle class="roleta-miolo" r="16"/>';
+  ROLETA_G.innerHTML = html;
+  ROLETA_NUMS.innerHTML = Array.from({ length: NQ }, (_, k) => `<button type="button" data-k="${k}" aria-label="Pergunta ${k + 1}">${k + 1}</button>`).join("");
+})();
+// pinta de cinza as perguntas já respondidas
+function marcarFeitas() {
+  $$(".fatia", ROLETA_G).forEach((p) => p.classList.toggle("feita", feitas.has(+p.dataset.k)));
+  $$("button", ROLETA_NUMS).forEach((b) => b.classList.toggle("feita", feitas.has(+b.dataset.k)));
+}
+(function roleta() {
+  const svg = $("#roleta"), F = 360 / NQ;
+  let rot = 0, vel = 0, raf = 0, ult = 0, arrastando = false, amostras = [], ultimaFatia = 0;
+  const fatia = () => Math.round((((-rot % 360) + 360) % 360) / F) % NQ; // qual fatia está sob o ponteiro
+  const pintar = () => {
+    ROLETA_G.setAttribute("transform", `rotate(${rot})`);
+    const f = fatia();
+    if (f !== ultimaFatia) { ultimaFatia = f; ROLETA_PONTEIRO.classList.remove("bate"); void ROLETA_PONTEIRO.offsetWidth; ROLETA_PONTEIRO.classList.add("bate"); } // o ponteiro "bate" no pino
+  };
+  const parar = () => { cancelAnimationFrame(raf); raf = 0; };
+  // desliza até o centro da fatia mais próxima (ou de uma fatia escolhida) e avisa o quiz
+  function assentar(alvo, ms) {
+    parar();
+    const de = rot, tempo = ms || 300, t0 = performance.now();
+    const passo = (t) => {
+      const p = Math.min(1, (t - t0) / tempo), e = 1 - Math.pow(1 - p, 3);
+      rot = de + (alvo - de) * e; pintar();
+      if (p < 1) raf = requestAnimationFrame(passo);
+      else { raf = 0; sortear(fatia()); }
+    };
+    raf = requestAnimationFrame(passo);
+  }
+  const centro = () => Math.round(rot / F) * F;
+  function girarComForca(v) {
+    parar(); vel = v; ult = performance.now();
+    const passo = (t) => {
+      const dt = Math.min(0.05, (t - ult) / 1000); ult = t;
+      rot += vel * dt; vel *= Math.exp(-1.1 * dt); pintar(); // o atrito reduz a velocidade aos poucos
+      if (Math.abs(vel) < 14) { assentar(centro(), 350); return; }
+      raf = requestAnimationFrame(passo);
+    };
+    raf = requestAnimationFrame(passo);
+  }
+  $("#roleta-girar").addEventListener("click", () => {
+    if (reduzir) { rot = -Math.floor(Math.random() * NQ) * F; pintar(); sortear(fatia()); return; }
+    girarComForca(750 + Math.random() * 600);
+  });
+  // escolher pelo número: a roleta gira até aquela fatia
+  ROLETA_NUMS.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = +b.dataset.k;
+    const base = -k * F, voltas = Math.round((rot - base) / 360);
+    const alvo = base + (reduzir ? voltas : voltas - 1) * 360; // uma volta extra para dar o efeito
+    if (reduzir) { rot = alvo; pintar(); sortear(k); } else assentar(alvo, 1100);
+  });
+  // arrastar com o mouse ou o dedo
+  const ang = (e) => { const r = svg.getBoundingClientRect(); return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI; };
+  let angAnt = 0;
+  svg.addEventListener("pointerdown", (e) => { parar(); arrastando = true; angAnt = ang(e); amostras = [[performance.now(), rot]]; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointermove", (e) => {
+    if (!arrastando) return;
+    let d = ang(e) - angAnt; if (d > 180) d -= 360; if (d < -180) d += 360;
+    angAnt = ang(e); rot += d; pintar();
+    amostras.push([performance.now(), rot]); if (amostras.length > 8) amostras.shift();
+  });
+  const soltar = () => {
+    if (!arrastando) return; arrastando = false;
+    const agora = performance.now(), rec = amostras.filter((a) => agora - a[0] < 120);
+    let v = 0;
+    if (rec.length > 1) { const p = rec[0], u = rec[rec.length - 1]; v = ((u[1] - p[1]) / Math.max(1, u[0] - p[0])) * 1000; }
+    v = Math.max(-1800, Math.min(1800, v));
+    if (Math.abs(v) > 120) girarComForca(v); else assentar(centro(), 300);
+  };
+  svg.addEventListener("pointerup", soltar); svg.addEventListener("pointercancel", soltar);
+  // pausa a roleta se o quiz sair da tela (poupa a bateria do celular)
+})();
+esperandoGiro("Gire a roleta ou escolha um número para sortear a pergunta.");
 
 /* ---------- MATÉRIAS: clicar em um card abre a janela com ele inteiro ---------- */
 (function materias() {
