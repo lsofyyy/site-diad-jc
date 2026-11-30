@@ -561,27 +561,11 @@ code, pre { font-family: var(--fonte-mono); }
 .git-card p { margin: 0; font-size: .95rem; }
 
 
-/* ---------- 12b. ROLETA DO QUIZ ---------- */
-.quiz-layout { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 2rem; align-items: start; }
-.quiz-layout .quiz { max-width: none; min-height: 340px; }
-.roleta-bloco { display: grid; justify-items: center; gap: 1rem; }
-.roleta-caixa { position: relative; width: min(100%, 320px); aspect-ratio: 1; }
-.roleta-caixa svg { width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; filter: drop-shadow(0 12px 22px rgba(74, 12, 128, .35)); }
-.roleta-caixa svg:active { cursor: grabbing; }
-.roleta-ponteiro { position: absolute; left: 50%; top: -8px; width: 34px; height: 44px; margin-left: -17px; background: var(--amarelo); clip-path: polygon(50% 100%, 0 0, 100% 0); z-index: 2; transform-origin: 50% 0; }
-.roleta-ponteiro.bate { animation: bate .14s; }
-@keyframes bate { 50% { transform: rotate(-16deg); } }
-.fatia { stroke: #fff; stroke-width: 2; }
-.fatia.f0 { fill: var(--roxo-600); } .fatia.f1 { fill: var(--azul-500); } .fatia.f2 { fill: var(--roxo-800); } .fatia.f3 { fill: var(--azul-700); } .fatia.f4 { fill: var(--azul-900); }
-.fatia.feita { fill: #b9b2c6; }
-.roleta-n { fill: #fff; font-weight: 800; font-size: 26px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
-.roleta-miolo { fill: var(--branco); stroke: var(--roxo-600); stroke-width: 4; }
-.roleta-pino { fill: #fff; }
-.roleta-nums { display: flex; gap: .5rem; }
-.roleta-nums button { width: 44px; height: 44px; border-radius: 50%; font: inherit; font-weight: 800; cursor: pointer; background: var(--branco); color: var(--roxo-800); border: 2px solid var(--roxo-600); transition: transform .3s var(--ease), background .3s; }
-.roleta-nums button:hover { transform: translateY(-3px); }
+/* ---------- 12b. NÚMEROS DO QUIZ (a roleta é física) ---------- */
+.roleta-nums { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.2rem; }
+.roleta-nums button { width: 56px; height: 56px; border-radius: 50%; font: inherit; font-size: 1.3rem; font-weight: 800; cursor: pointer; background: var(--branco); color: var(--roxo-800); border: 3px solid var(--roxo-600); transition: transform .3s var(--ease), background .3s, color .3s; }
+.roleta-nums button:hover { transform: translateY(-4px); background: var(--roxo-600); color: var(--branco); }
 .roleta-nums button.feita { background: #e4e0ec; color: #6b6480; border-color: #b9b2c6; }
 .quiz-espera { text-align: center; padding: 2.4rem 0; }
 .quiz-espera .emoji { font-size: 3.6rem; display: block; margin-bottom: .6rem; }
 .quiz-espera p { font-weight: 700; font-size: 1.2rem; margin: 0; }
-@media (max-width: 900px) { .quiz-layout { grid-template-columns: 1fr; } }

@@ -11,7 +11,7 @@
 | 4 | Se e Repetir | 2 min | passo **5 Se e Repetir** | O `if/else` decidindo e o `for` repetindo; mudar a nota e rodar de novo. |
 | 5 | Tudo junto, Git e Métodos ágeis | 2 min | passo **6 Tudo junto** + cartão "Git em 1 minuto" + bloco "Por que os métodos ágeis importam" | O programa completo funcionando, o Git explicado de forma simples e o ciclo ágil animado. |
 
-Fechamento (30 s, qualquer um): seção **Feedback** (QR code), pedindo que a plateia escaneie e responda. Se sobrar tempo, o **Quiz** de métodos ágeis: alguém da plateia gira a roleta (arrastando com o mouse) e responde a pergunta sorteada. Dica: o botão **▶ Tocar passo a passo** faz a simulação rodar sozinha.
+Fechamento (30 s, qualquer um): seção **Feedback** (QR code), pedindo que a plateia escaneie e responda. Se sobrar tempo, o **Quiz** de métodos ágeis: alguém da plateia gira a roleta física, os alunos tocam no número que saiu e a pergunta aparece. Dica: o botão **▶ Tocar passo a passo** faz a simulação rodar sozinha.
 
 ---
 
