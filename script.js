@@ -305,11 +305,17 @@ carregarExemplo("variavel");
 
 /* ---------- 10. QUIZ ---------- */
 const PERGUNTAS = [
-  { p: "O que são métodos ágeis?", o: ["Um jeito de desenvolver em pequenas entregas, com a equipe colaborando", "Um tipo de computador muito rápido", "Uma linguagem de programação", "Um programa para desenhar telas"], c: 0, d: "Ágil é trabalhar em ciclos curtos, entregando aos poucos e ajustando o caminho." },
-  { p: "No Scrum, o que é uma Sprint?", o: ["Uma reunião de duas horas", "Um período curto de trabalho em que a equipe entrega uma parte do projeto", "Um erro no código", "O chefe da equipe"], c: 1, d: "Sprint é um ciclo curto (em geral de 1 a 4 semanas) com uma meta a cumprir." },
-  { p: "Para que serve a Daily Scrum?", o: ["Entregar o projeto final ao cliente", "Escolher as cores do site", "Uma reunião rápida, todo dia, para a equipe se alinhar", "Substituir as aulas"], c: 2, d: "São cerca de 15 minutos: o que fiz, o que vou fazer e o que está me atrapalhando." },
-  { p: "O que é o Product Backlog?", o: ["Uma sala de reuniões", "O resultado final da Sprint", "O lugar onde o código fica guardado", "A lista priorizada de tudo que precisa ser feito no produto"], c: 3, d: "O Backlog é a lista do que o produto precisa, na ordem de prioridade." },
-  { p: "No Scrum, quem decide o que vem primeiro no Backlog?", o: ["O Scrum Master, sozinho", "O Product Owner", "Quem chegar primeiro", "O sistema operacional"], c: 1, d: "O Product Owner cuida do Backlog. O Scrum Master ajuda o time a seguir o Scrum." },
+  // todas as respostas aparecem nas seções antes do Quiz (curso, linguagens, laboratório e plataforma)
+  { p: "Quantas matérias o curso tem no 1º ano?", o: ["2", "6", "20"], c: 1, d: "São 6 matérias no 1º ano: estão na pasta em \"O que o curso oferece\"." },
+  { p: "Onde estudamos Pensamento Computacional e Mentorias TEC?", o: ["Na Biblioteca Virtual da Seduc", "Em uma rede social", "Em um jogo de celular"], c: 0, d: "É a Biblioteca Virtual da Seduc-PI: bibliotecavirtual.seduc.pi.gov.br." },
+  { p: "Em Python, qual comando mostra algo na tela?", o: ["mostrar", "tela", "print"], c: 2, d: "O print() mostra o resultado na tela." },
+  { p: "Em nome = \"Ana\", o que é a palavra nome?", o: ["Uma variável, que guarda um valor", "Um computador", "Uma tabela"], c: 0, d: "Variável é uma caixinha com nome que guarda um valor." },
+  { p: "Qual é o tipo do número inteiro 15 em Python?", o: ["str", "int", "bool"], c: 1, d: "int é número inteiro, float é decimal, str é texto e bool é verdadeiro ou falso." },
+  { p: "Qual palavra o Python usa para o programa tomar uma decisão?", o: ["if", "print", "SELECT"], c: 0, d: "As condicionais usam if, elif e else." },
+  { p: "Para repetir um pedaço do código várias vezes, usamos:", o: ["input", "else", "for"], c: 2, d: "A repetição é feita com for ou while." },
+  { p: "No banco de dados, qual comando cria uma tabela?", o: ["CREATE TABLE", "NOVA PASTA", "PRINT TABLE"], c: 0, d: "CREATE TABLE cria a tabela onde os dados ficam organizados." },
+  { p: "Qual comando SQL mostra os dados guardados na tabela?", o: ["DATE", "SELECT", "INT"], c: 1, d: "O SELECT busca e mostra as informações." },
+  { p: "Nos métodos ágeis, como se chama a reunião rápida de todo dia?", o: ["Prova mensal", "Recreio", "Daily Scrum"], c: 2, d: "A Daily Scrum é a reunião diária para a equipe se alinhar." },
 ];
 const caixaQuiz = $("#quiz-caixa");
 const NQ = PERGUNTAS.length;
@@ -320,7 +326,7 @@ function esperandoGiro(msg) {
   perguntaAtual = null;
   caixaQuiz.innerHTML = `<div class="quiz-espera"><span class="emoji" aria-hidden="true">🎡</span><p>${esc(msg)}</p></div>`;
 }
-// mostra a pergunta sorteada (n = 0 a 4)
+// mostra a pergunta sorteada (n = 0 a 9)
 function mostrarPergunta(n) {
   perguntaAtual = n;
   const q = PERGUNTAS[n];
@@ -347,31 +353,109 @@ function responder(i) {
   const prox = $("#quiz-prox");
   prox.hidden = false;
   const fim = feitas.size === NQ;
-  prox.textContent = fim ? "Ver resultado" : "🎡 Escolher outro número";
-  prox.addEventListener("click", () => { if (fim) fimQuiz(); else { esperandoGiro("Gire a roleta de novo e toque no número que saiu."); $("button", ROLETA_NUMS).focus(); } });
+  prox.textContent = fim ? "Ver resultado" : "🎡 Girar de novo";
+  prox.addEventListener("click", () => { if (fim) fimQuiz(); else { esperandoGiro("Gire a roleta de novo ou toque em um número."); $("#roleta-girar").focus(); } });
   prox.focus();
 }
 function fimQuiz() {
-  const msg = pontos === NQ ? "Você já manja de métodos ágeis! 🏆" : pontos >= 3 ? "Muito bem! Falta pouco para virar craque do Scrum. 💪" : "Sem problema: no curso você aprende tudo isso. 🌱";
+  const msg = pontos === NQ ? "Você prestou muita atenção! Nota máxima! 🏆" : pontos >= 6 ? "Muito bem! Você acompanhou a apresentação. 💪" : "Sem problema: no curso você aprende tudo isso. 🌱";
   caixaQuiz.innerHTML = `<div class="quiz-fim"><div class="nota">${pontos}/${NQ}</div><h3>${msg}</h3><button class="btn" id="quiz-again">↺ Jogar de novo</button></div>`;
-  $("#quiz-again").addEventListener("click", () => { feitas.clear(); pontos = 0; marcarFeitas(); esperandoGiro("Gire a roleta e toque no número que saiu."); });
+  $("#quiz-again").addEventListener("click", () => { feitas.clear(); pontos = 0; marcarFeitas(); esperandoGiro("Gire a roleta ou toque em um número."); });
 }
 // a roleta sorteou a pergunta n
 function sortear(n) {
-  if (feitas.has(n)) esperandoGiro(`A pergunta ${n + 1} já foi respondida. Escolha outro número!`);
+  if (feitas.has(n)) esperandoGiro(`A pergunta ${n + 1} já foi respondida. Gire de novo!`);
   else mostrarPergunta(n);
 }
 
-/* ---------- 10b. ESCOLHA DA PERGUNTA PELO NÚMERO ----------
-   A roleta é física (na sala). O número que sair é tocado aqui e a pergunta aparece. */
-const ROLETA_NUMS = $("#roleta-nums");
-ROLETA_NUMS.innerHTML = Array.from({ length: NQ }, (_, k) => `<button type="button" data-k="${k}" aria-label="Pergunta ${k + 1}">${k + 1}</button>`).join("");
-ROLETA_NUMS.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) sortear(+b.dataset.k); });
+/* ---------- 10b. ROLETA FÍSICA ----------
+   O giro tem velocidade (graus por segundo) que vai diminuindo com o atrito até parar.
+   Dá para arrastar e soltar (a velocidade do arrasto vira a força do giro). */
+const ROLETA_G = $("#roleta-g"), ROLETA_PONTEIRO = $(".roleta-ponteiro"), ROLETA_NUMS = $("#roleta-nums");
+(function desenharRoleta() {
+  const F = 360 / NQ, R = 100, pt = (r, ang) => [(r * Math.sin((ang * Math.PI) / 180)).toFixed(2), (-r * Math.cos((ang * Math.PI) / 180)).toFixed(2)];
+  let html = "";
+  for (let k = 0; k < NQ; k++) {
+    const c = k * F, [x0, y0] = pt(R, c - F / 2), [x1, y1] = pt(R, c + F / 2), [tx, ty] = pt(74, c);
+    html += `<path class="fatia f${k % 5}" data-k="${k}" d="M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z"/>`;
+    html += `<text class="roleta-n" x="${tx}" y="${ty}" transform="rotate(${c} ${tx} ${ty})">${k + 1}</text>`;
+    const [px, py] = pt(R - 3, c + F / 2); html += `<circle class="roleta-pino" cx="${px}" cy="${py}" r="2.6"/>`;
+  }
+  html += '<circle class="roleta-miolo" r="16"/>';
+  ROLETA_G.innerHTML = html;
+  ROLETA_NUMS.innerHTML = Array.from({ length: NQ }, (_, k) => `<button type="button" data-k="${k}" aria-label="Pergunta ${k + 1}">${k + 1}</button>`).join("");
+})();
 // pinta de cinza as perguntas já respondidas
 function marcarFeitas() {
+  $$(".fatia", ROLETA_G).forEach((p) => p.classList.toggle("feita", feitas.has(+p.dataset.k)));
   $$("button", ROLETA_NUMS).forEach((b) => b.classList.toggle("feita", feitas.has(+b.dataset.k)));
 }
-esperandoGiro("Gire a roleta e toque no número que saiu.");
+(function roleta() {
+  const svg = $("#roleta"), F = 360 / NQ;
+  let rot = 0, vel = 0, raf = 0, ult = 0, arrastando = false, amostras = [], ultimaFatia = 0;
+  const fatia = () => Math.round((((-rot % 360) + 360) % 360) / F) % NQ; // qual fatia está sob o ponteiro
+  const pintar = () => {
+    ROLETA_G.setAttribute("transform", `rotate(${rot})`);
+    const f = fatia();
+    if (f !== ultimaFatia) { ultimaFatia = f; ROLETA_PONTEIRO.classList.remove("bate"); void ROLETA_PONTEIRO.offsetWidth; ROLETA_PONTEIRO.classList.add("bate"); } // o ponteiro "bate" no pino
+  };
+  const parar = () => { cancelAnimationFrame(raf); raf = 0; };
+  // desliza até o centro da fatia mais próxima (ou de uma fatia escolhida) e avisa o quiz
+  function assentar(alvo, ms) {
+    parar();
+    const de = rot, tempo = ms || 300, t0 = performance.now();
+    const passo = (t) => {
+      const p = Math.min(1, (t - t0) / tempo), e = 1 - Math.pow(1 - p, 3);
+      rot = de + (alvo - de) * e; pintar();
+      if (p < 1) raf = requestAnimationFrame(passo);
+      else { raf = 0; sortear(fatia()); }
+    };
+    raf = requestAnimationFrame(passo);
+  }
+  const centro = () => Math.round(rot / F) * F;
+  function girarComForca(v) {
+    parar(); vel = v; ult = performance.now();
+    const passo = (t) => {
+      const dt = Math.min(0.05, (t - ult) / 1000); ult = t;
+      rot += vel * dt; vel *= Math.exp(-1.1 * dt); pintar(); // o atrito reduz a velocidade aos poucos
+      if (Math.abs(vel) < 14) { assentar(centro(), 350); return; }
+      raf = requestAnimationFrame(passo);
+    };
+    raf = requestAnimationFrame(passo);
+  }
+  $("#roleta-girar").addEventListener("click", () => {
+    if (reduzir) { rot = -Math.floor(Math.random() * NQ) * F; pintar(); sortear(fatia()); return; }
+    girarComForca(750 + Math.random() * 600);
+  });
+  // escolher pelo número: a roleta gira até aquela fatia
+  ROLETA_NUMS.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const k = +b.dataset.k;
+    const base = -k * F, voltas = Math.round((rot - base) / 360);
+    const alvo = base + (reduzir ? voltas : voltas - 1) * 360; // uma volta extra para dar o efeito
+    if (reduzir) { rot = alvo; pintar(); sortear(k); } else assentar(alvo, 1100);
+  });
+  // arrastar com o mouse ou o dedo
+  const ang = (e) => { const r = svg.getBoundingClientRect(); return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI; };
+  let angAnt = 0;
+  svg.addEventListener("pointerdown", (e) => { parar(); arrastando = true; angAnt = ang(e); amostras = [[performance.now(), rot]]; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointermove", (e) => {
+    if (!arrastando) return;
+    let d = ang(e) - angAnt; if (d > 180) d -= 360; if (d < -180) d += 360;
+    angAnt = ang(e); rot += d; pintar();
+    amostras.push([performance.now(), rot]); if (amostras.length > 8) amostras.shift();
+  });
+  const soltar = () => {
+    if (!arrastando) return; arrastando = false;
+    const agora = performance.now(), rec = amostras.filter((a) => agora - a[0] < 120);
+    let v = 0;
+    if (rec.length > 1) { const p = rec[0], u = rec[rec.length - 1]; v = ((u[1] - p[1]) / Math.max(1, u[0] - p[0])) * 1000; }
+    v = Math.max(-1800, Math.min(1800, v));
+    if (Math.abs(v) > 120) girarComForca(v); else assentar(centro(), 300);
+  };
+  svg.addEventListener("pointerup", soltar); svg.addEventListener("pointercancel", soltar);
+})();
+esperandoGiro("Gire a roleta ou toque em um número.");
 
 /* ---------- MATÉRIAS: clicar em um card abre a janela com ele inteiro ---------- */
 (function materias() {
