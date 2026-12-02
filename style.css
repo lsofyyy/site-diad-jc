@@ -585,3 +585,5 @@ code, pre { font-family: var(--fonte-mono); }
 .quiz-espera .emoji { font-size: 3.6rem; display: block; margin-bottom: .6rem; }
 .quiz-espera p { font-weight: 700; font-size: 1.2rem; margin: 0; }
 @media (max-width: 900px) { .quiz-layout { grid-template-columns: 1fr; } }
+.roleta-nums button:disabled, .roleta-nums button:disabled:hover { cursor: not-allowed; transform: none; background: #e4e0ec; color: #6b6480; }
+#roleta-girar:disabled { opacity: .5; cursor: not-allowed; }

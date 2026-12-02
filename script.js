@@ -364,8 +364,7 @@ function fimQuiz() {
 }
 // a roleta sorteou a pergunta n
 function sortear(n) {
-  if (feitas.has(n)) esperandoGiro(`A pergunta ${n + 1} já foi respondida. Gire de novo!`);
-  else mostrarPergunta(n);
+  if (!feitas.has(n)) mostrarPergunta(n); // pergunta respondida (certa ou errada) não volta
 }
 
 /* ---------- 10b. ROLETA FÍSICA ----------
@@ -385,15 +384,23 @@ const ROLETA_G = $("#roleta-g"), ROLETA_PONTEIRO = $(".roleta-ponteiro"), ROLETA
   ROLETA_G.innerHTML = html;
   ROLETA_NUMS.innerHTML = Array.from({ length: NQ }, (_, k) => `<button type="button" data-k="${k}" aria-label="Pergunta ${k + 1}">${k + 1}</button>`).join("");
 })();
-// pinta de cinza as perguntas já respondidas
+// pinta de cinza e bloqueia as perguntas já respondidas
 function marcarFeitas() {
   $$(".fatia", ROLETA_G).forEach((p) => p.classList.toggle("feita", feitas.has(+p.dataset.k)));
-  $$("button", ROLETA_NUMS).forEach((b) => b.classList.toggle("feita", feitas.has(+b.dataset.k)));
+  $$("button", ROLETA_NUMS).forEach((b) => { b.disabled = feitas.has(+b.dataset.k); b.classList.toggle("feita", b.disabled); });
+  $("#roleta-girar").disabled = feitas.size === NQ; // acabaram as perguntas
 }
 (function roleta() {
   const svg = $("#roleta"), F = 360 / NQ;
   let rot = 0, vel = 0, raf = 0, ult = 0, arrastando = false, amostras = [], ultimaFatia = 0;
-  const fatia = () => Math.round((((-rot % 360) + 360) % 360) / F) % NQ; // qual fatia está sob o ponteiro
+  const fatiaDe = (r) => Math.round((((-r % 360) + 360) % 360) / F) % NQ;
+  const fatia = () => fatiaDe(rot); // qual fatia está sob o ponteiro
+  const acabou = () => feitas.size === NQ;
+  // se o alvo cair numa pergunta já respondida, avança no sentido do giro até a próxima livre
+  const livre = (alvo, sentido) => {
+    for (let i = 0; i < NQ; i++) { const a = alvo + sentido * i * F; if (!feitas.has(fatiaDe(a))) return a; }
+    return alvo;
+  };
   const pintar = () => {
     ROLETA_G.setAttribute("transform", `rotate(${rot})`);
     const f = fatia();
@@ -415,16 +422,21 @@ function marcarFeitas() {
   const centro = () => Math.round(rot / F) * F;
   function girarComForca(v) {
     parar(); vel = v; ult = performance.now();
+    esperandoGiro("Girando…"); // esconde a pergunta anterior enquanto a roleta gira
     const passo = (t) => {
       const dt = Math.min(0.05, (t - ult) / 1000); ult = t;
       rot += vel * dt; vel *= Math.exp(-1.1 * dt); pintar(); // o atrito reduz a velocidade aos poucos
-      if (Math.abs(vel) < 14) { assentar(centro(), 350); return; }
+      if (Math.abs(vel) < 14) {
+        const alvo = livre(centro(), Math.sign(vel) || 1);
+        assentar(alvo, 350 + Math.abs(alvo - rot) * 5); return;
+      }
       raf = requestAnimationFrame(passo);
     };
     raf = requestAnimationFrame(passo);
   }
   $("#roleta-girar").addEventListener("click", () => {
-    if (reduzir) { rot = -Math.floor(Math.random() * NQ) * F; pintar(); sortear(fatia()); return; }
+    if (acabou()) return;
+    if (reduzir) { rot = livre(-Math.floor(Math.random() * NQ) * F, 1); pintar(); sortear(fatia()); return; }
     girarComForca(750 + Math.random() * 600);
   });
   // escolher pelo número: a roleta gira até aquela fatia
@@ -438,7 +450,7 @@ function marcarFeitas() {
   // arrastar com o mouse ou o dedo
   const ang = (e) => { const r = svg.getBoundingClientRect(); return (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI; };
   let angAnt = 0;
-  svg.addEventListener("pointerdown", (e) => { parar(); arrastando = true; angAnt = ang(e); amostras = [[performance.now(), rot]]; svg.setPointerCapture(e.pointerId); });
+  svg.addEventListener("pointerdown", (e) => { if (acabou()) return; parar(); arrastando = true; angAnt = ang(e); amostras = [[performance.now(), rot]]; svg.setPointerCapture(e.pointerId); });
   svg.addEventListener("pointermove", (e) => {
     if (!arrastando) return;
     let d = ang(e) - angAnt; if (d > 180) d -= 360; if (d < -180) d += 360;
@@ -451,7 +463,7 @@ function marcarFeitas() {
     let v = 0;
     if (rec.length > 1) { const p = rec[0], u = rec[rec.length - 1]; v = ((u[1] - p[1]) / Math.max(1, u[0] - p[0])) * 1000; }
     v = Math.max(-1800, Math.min(1800, v));
-    if (Math.abs(v) > 120) girarComForca(v); else assentar(centro(), 300);
+    if (Math.abs(v) > 120) girarComForca(v); else assentar(livre(centro(), 1), 400);
   };
   svg.addEventListener("pointerup", soltar); svg.addEventListener("pointercancel", soltar);
 })();
